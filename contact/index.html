@@ -10,7 +10,7 @@
     <meta property="og:title" content="Seth Saluta — AI Engineer & Data Scientist">
     <meta property="og:description" content="Seth Saluta builds AI applications for media intelligence, with work in news retrieval, automated reporting, and multi-region AWS delivery.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://pttodv.github.io/static/images/seth-saluta-portrait.jpg">
+    <meta property="og:image" content="https://sethjared.dev/static/images/seth-saluta-portrait.jpg">
     <title>Let's Talk — Seth Saluta</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,9 +53,28 @@
         <a class="text-link" href="https://www.linkedin.com/in/sethjaredsaluta" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a>
     </div>
     <div class="contact-form-wrap signal-surface"><h2 class="form-heading">Send a note</h2>
-<div class="contact-form">
-    <a href="mailto:sjl.saluta@gmail.com" class="button button-primary">Send an email</a>
+<form method="post" action="https://api.web3forms.com/submit" class="contact-form" data-contact-form data-email-contact>
+    <div class="form-feedback" tabindex="-1">
 </div>
+    
+    <input type="hidden" name="access_key" value="6fbc7104-d31c-48ee-8b13-6877c31b3488">
+    <input type="hidden" name="subject" value="Portfolio contact">
+    <input type="hidden" name="redirect" value="https://web3forms.com/success">
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
+    
+    
+    
+    <div class="form-field"><label for="id_name">Name <span aria-hidden="true">*</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="100" class="form-input" required id="id_name"></div>
+    
+    <div class="form-field"><label for="id_email">Email <span aria-hidden="true">*</span></label><input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" class="form-input" required id="id_email"></div>
+    
+    <div class="form-field"><label for="id_message">Message <span aria-hidden="true">*</span></label><textarea name="message" cols="40" rows="5" placeholder="What are you working on?" maxlength="5000" minlength="10" class="form-input" required id="id_message">
+</textarea></div>
+    
+    <p class="form-note">Your message goes directly to me. All fields are required.</p>
+    <button type="submit" class="button button-primary"><span data-submit-label>Send message</span></button>
+    <p class="form-network-error" role="alert" hidden>Something interrupted the send. Please try again or email me directly.</p>
+</form>
 
 </div>
 </section>
