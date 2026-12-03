@@ -130,6 +130,7 @@
   document.querySelectorAll("[data-chatbot-flow]").forEach((workflow) => {
     const diagram = workflow.querySelector("[data-chatbot-diagram]");
     const svg = workflow.querySelector("[data-flow-connections]");
+    const columns = [...diagram.querySelectorAll(".chatbot-column")];
     const service = workflow.querySelector("[data-flow-service]");
     const sources = [...workflow.querySelectorAll("[data-flow-source]")];
     const outputs = [...workflow.querySelectorAll("[data-flow-output]")];
@@ -157,33 +158,8 @@
     };
     const drawConnections = () => {
       const bounds = diagram.getBoundingClientRect();
-      const serviceBounds = service.getBoundingClientRect();
-      const vertical = verticalLayout.matches;
-      const stacked = window.matchMedia("(max-width: 600px)").matches;
       const tracks = createSvg("g", {});
-      const servicePoint = (isInput, index) => stacked
-        ? { x: (isInput ? serviceBounds.right : serviceBounds.left) - bounds.left, y: serviceBounds.top - bounds.top + serviceBounds.height / 2 + (index - 1) * 27 }
-        : vertical
-        ? { x: serviceBounds.left - bounds.left + serviceBounds.width / 2 + (index - 1) * 34, y: (isInput ? serviceBounds.top : serviceBounds.bottom) - bounds.top }
-        : { x: (isInput ? serviceBounds.left : serviceBounds.right) - bounds.left, y: serviceBounds.top - bounds.top + serviceBounds.height / 2 + (index - 1) * 27 };
-
-      const addConnection = (node, index, isInput) => {
-        const nodeBounds = node.getBoundingClientRect();
-        const anchor = stacked
-          ? { x: (isInput ? nodeBounds.right : nodeBounds.left) - bounds.left, y: nodeBounds.top - bounds.top + nodeBounds.height / 2 }
-          : vertical
-          ? { x: nodeBounds.left - bounds.left + nodeBounds.width / 2, y: (isInput ? nodeBounds.bottom : nodeBounds.top) - bounds.top }
-          : { x: (isInput ? nodeBounds.right : nodeBounds.left) - bounds.left, y: nodeBounds.top - bounds.top + nodeBounds.height / 2 };
-        const core = servicePoint(isInput, index);
-        const start = isInput ? anchor : core;
-        const end = isInput ? core : anchor;
-        const midpoint = vertical ? (start.y + end.y) / 2 : (start.x + end.x) / 2;
-        const gutter = isInput ? bounds.width - 3 - index * 4 : 3 + index * 4;
-        const path = stacked
-          ? `M ${start.x} ${start.y} C ${gutter} ${start.y}, ${gutter} ${end.y}, ${end.x} ${end.y}`
-          : vertical
-          ? `M ${start.x} ${start.y} C ${start.x} ${midpoint}, ${end.x} ${midpoint}, ${end.x} ${end.y}`
-          : `M ${start.x} ${start.y} C ${midpoint} ${start.y}, ${midpoint} ${end.y}, ${end.x} ${end.y}`;
+      const addTrack = (path, index, isInput) => {
         tracks.appendChild(createSvg("path", { d: path, class: "chatbot-wire", fill: "none" }));
 
         const packet = createSvg("circle", { r: "3.5", class: "chatbot-packet" });
@@ -199,9 +175,39 @@
         tracks.appendChild(packet);
       };
 
+      if (verticalLayout.matches) {
+        const center = bounds.width / 2;
+        const columnBounds = columns.map((column) => column.getBoundingClientRect());
+        columnBounds.slice(1).forEach((next, index) => {
+          const start = columnBounds[index].bottom - bounds.top + 10;
+          const end = next.top - bounds.top - 10;
+          addTrack(`M ${center} ${start} V ${end}`, 0, index === 0);
+          tracks.appendChild(createSvg("path", {
+            d: `M ${center - 5} ${end - 6} L ${center} ${end} L ${center + 5} ${end - 6}`,
+            class: "chatbot-wire", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round",
+          }));
+        });
+      } else {
+        const serviceBounds = service.getBoundingClientRect();
+        const addConnection = (node, index, isInput) => {
+          const nodeBounds = node.getBoundingClientRect();
+          const anchor = {
+            x: (isInput ? nodeBounds.right : nodeBounds.left) - bounds.left,
+            y: nodeBounds.top - bounds.top + nodeBounds.height / 2,
+          };
+          const core = {
+            x: (isInput ? serviceBounds.left : serviceBounds.right) - bounds.left,
+            y: serviceBounds.top - bounds.top + serviceBounds.height / 2 + (index - 1) * 27,
+          };
+          const start = isInput ? anchor : core;
+          const end = isInput ? core : anchor;
+          const midpoint = (start.x + end.x) / 2;
+          addTrack(`M ${start.x} ${start.y} C ${midpoint} ${start.y}, ${midpoint} ${end.y}, ${end.x} ${end.y}`, index, isInput);
+        };
+        sources.forEach((node, index) => addConnection(node, index, true));
+        outputs.forEach((node, index) => addConnection(node, index, false));
+      }
       svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
-      sources.forEach((node, index) => addConnection(node, index, true));
-      outputs.forEach((node, index) => addConnection(node, index, false));
       svg.replaceChildren(tracks);
       syncPlayback();
     };
@@ -217,7 +223,7 @@
     document.addEventListener("visibilitychange", syncPlayback);
     if ("ResizeObserver" in window) {
       const resizeObserver = new ResizeObserver(scheduleRedraw);
-      [diagram, service, ...sources, ...outputs].forEach((node) => resizeObserver.observe(node));
+      [diagram, ...columns, service, ...sources, ...outputs].forEach((node) => resizeObserver.observe(node));
     } else window.addEventListener("resize", scheduleRedraw);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncPlayback(); }, { threshold: 0.1 }).observe(diagram);
