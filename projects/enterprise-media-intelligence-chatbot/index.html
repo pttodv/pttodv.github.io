@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#151515">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="A Claude-powered assistant that searches news coverage, cites sources, and turns analysis into charts and editable reports.">
+    <meta property="og:title" content="Enterprise Media Intelligence Chatbot — Seth Saluta">
+    <meta property="og:description" content="Seth Saluta builds AI applications for media intelligence, with work in news retrieval, automated reporting, and multi-region AWS delivery.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://pttodv.github.io/static/images/seth-saluta-portrait.jpg">
+    <title>Enterprise Media Intelligence Chatbot — Seth Saluta</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/dist/css/styles.css">
+    <script src="/static/src/js/signal-field.js" defer></script>
+    <script src="/static/src/js/main.js" defer></script>
+</head>
+<body>
+    <div class="ambient-field" aria-hidden="true"><canvas data-signal-field></canvas></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+        <a href="/" class="brand" aria-label="Seth Saluta, home">
+            <span class="brand-symbol" aria-hidden="true">S.</span>
+            <span>Seth Saluta</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+            <span data-menu-label>Menu</span><span class="menu-lines" aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="/" >Home</a>
+            <a href="/projects/" aria-current="page">Work</a>
+            <a href="/about/" >About</a>
+            <a href="/contact/" class="nav-contact" >Contact</a>
+        </div>
+        <button class="motion-toggle" type="button" data-signal-toggle aria-label="Background animation" aria-pressed="true" title="Pause background animation" hidden>
+            <span class="motion-toggle-icon" aria-hidden="true"></span>
+        </button>
+    </nav>
+</header>
+
+    <main id="main-content" class="page-wrap" data-square-field="quiet" tabindex="-1">
+        
+<article class="case-study">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/projects/">← All work</a><span aria-hidden="true">/</span><span aria-current="page">Enterprise Media Intelligence Chatbot</span></nav>
+    <header class="case-header">
+        <p class="eyebrow">Enterprise AI · July–December 2026</p>
+        <h1 class="signal-title">Enterprise Media Intelligence Chatbot<span class="signal-title-echo" aria-hidden="true">Enterprise Media Intelligence Chatbot</span></h1>
+        <p>A Claude-powered assistant that searches news coverage, cites sources, and turns analysis into charts and editable reports.</p>
+        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>OpenSearch</span><span>JavaScript</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Anthropic Claude</span><span>AWS</span><span>Terraform</span></div>
+    </header>
+    
+    <section class="case-body reveal">
+        <div><h2>From news coverage to a report analysts can verify.</h2></div>
+        <div class="case-narrative">
+            <p>I owned the chatbot’s test environment and every release for the July–December 2026 project. My work included setting product priorities, leading tester feedback rounds, reviewing changes, and verifying deployments across two platform brands.</p>
+            <p>Analysts can ask about coverage in plain language and trace the answer back to the original articles. The FastAPI service uses Claude to search and analyze the archive, while a React interface lets users build and revise interactive reports. The system runs across two AWS regions with brand-specific tools and sign-in.</p>
+            
+        </div>
+    </section>
+    
+    <section class="case-outcomes reveal" aria-label="Project outcomes">
+        <div><strong>69</strong><h3>Rolling backend deployments</h3><p>Recorded in the primary test region from September 28 to December 2, 2026. Each release had a documented rollback.</p></div><div><strong>101</strong><h3>Fixes verified after deployment</h3><p>Used tester feedback and checked chatbot answers against the data returned by its tools to identify issues.</p></div><div><strong>27 of 27</strong><h3>Reports matched the saved design</h3><p>In pre-release checks, 13 reports on the stronger model and 14 on the faster model followed the saved template.</p></div>
+    </section>
+    
+    
+        
+<section class="project-explainer" aria-labelledby="project-diagram-title">
+    <header class="project-explainer-heading">
+        <p class="eyebrow">The project, explained</p>
+        <h2 id="project-diagram-title">How the chatbot answers a coverage question</h2>
+        <p>Follow a request from archive search through analysis to a cited answer or an editable report.</p>
+    </header>
+
+    
+        <div class="workflow-explorer chatbot-explorer reveal signal-surface" data-workflow data-chatbot-flow data-stage="context">
+        <div class="chatbot-topbar">
+            <p class="chatbot-diagram-caption"><span class="chatbot-caption-mark" aria-hidden="true"></span> Media intelligence chatbot workflow</p>
+            <button class="chatbot-playback" type="button" data-flow-toggle aria-pressed="false" hidden><span data-flow-toggle-icon aria-hidden="true">Ⅱ</span><span data-flow-toggle-label>Pause animation</span></button>
+        </div>
+
+        <div class="chatbot-diagram" data-chatbot-diagram>
+            <svg class="chatbot-connections" data-flow-connections aria-hidden="true" focusable="false"></svg>
+
+            <div class="chatbot-column chatbot-source-column">
+                <p class="chatbot-column-label">Data sources</p>
+                <article class="chatbot-node" data-flow-source>
+                    <span class="chatbot-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>
+
+</svg>
+</span>
+                    <div><h3>Platform data</h3><p>PostgreSQL · structured records</p></div>
+                </article>
+                <article class="chatbot-node" data-flow-source>
+                    <span class="chatbot-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M13 3H5v18h14V9l-6-6Z M13 3v6h6M8 13h3M8 17h3"/><circle cx="16" cy="16" r="3"/><path d="m18.2 18.2 2.8 2.8"/>
+
+</svg>
+</span>
+                    <div><h3>News archive</h3><p>OpenSearch · coverage search</p></div>
+                </article>
+                <article class="chatbot-node" data-flow-source>
+                    <span class="chatbot-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
+
+</svg>
+</span>
+                    <div><h3>Platform APIs</h3><p>Briefings and story clusters</p></div>
+                </article>
+            </div>
+
+            <div class="chatbot-column chatbot-service-column">
+                <p class="chatbot-column-label">Assistant</p>
+                <p class="chatbot-question"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 0 1 6-13h3a8 8 0 0 1 8 8Z M8 10h8M8 14h5"/>
+
+</svg>
+</span> “How did our coverage change last month?”</p>
+                <article class="chatbot-service" data-flow-service>
+                    <div class="chatbot-service-heading"><span class="chatbot-service-symbol" aria-hidden="true">✳</span><span>Chatbot service</span></div>
+                    <h3>Claude with<br>tool calling</h3>
+                    <div class="chatbot-tools"><span>Search</span><span>Count</span><span>Analyze</span><span>Cite</span></div>
+                    <p class="chatbot-service-stack">Python · FastAPI · AWS</p>
+                </article>
+            </div>
+
+            <div class="chatbot-column chatbot-output-column">
+                <p class="chatbot-column-label">Results</p>
+                <article class="chatbot-node" data-flow-output>
+                    <span class="chatbot-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4h16v13H9l-5 4V4Z M8 8h8M8 12h5"/>
+
+</svg>
+</span>
+                    <div><h3>Cited answers</h3><p>Links to the original articles</p></div>
+                </article>
+                <article class="chatbot-node" data-flow-output>
+                    <span class="chatbot-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-9"/>
+
+</svg>
+</span>
+                    <div><h3>Charts & analytics</h3><p>Coverage counts and trends</p></div>
+                </article>
+                <article class="chatbot-node" data-flow-output>
+                    <span class="chatbot-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 3H5v18h14V8l-5-5Z M14 3v5h5M8 12h8M8 16h5"/>
+
+</svg>
+</span>
+                    <div><h3>Editable reports</h3><p>Interactive HTML · PDF-ready</p></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="chatbot-details">
+            <div class="workflow-tabs" role="tablist" aria-label="Explore the chatbot workflow">
+                <button type="button" role="tab" id="tab-context" aria-selected="true" aria-controls="panel-context" data-step="context"><span>Search</span></button>
+                <button type="button" role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" tabindex="-1" data-step="tools"><span>Analyze</span></button>
+                <button type="button" role="tab" id="tab-output" aria-selected="false" aria-controls="panel-output" tabindex="-1" data-step="output"><span>Report</span></button>
+            </div>
+            <div class="workflow-panel" id="panel-context" role="tabpanel" aria-labelledby="tab-context" tabindex="0"><h3>Find coverage the user can access</h3><p>Search the news archive and bring in permitted platform data. Resolve dates in the user’s time zone so “last month” matches the period they see in the platform.</p></div>
+            <div class="workflow-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden><h3>Count and compare coverage</h3><p>Claude calls tools to retrieve articles, count coverage, and compare results by period. The search applies the platform’s treatment of syndicated articles to keep counts consistent.</p></div>
+            <div class="workflow-panel" id="panel-output" role="tabpanel" aria-labelledby="tab-output" tabindex="0" hidden><h3>Deliver an answer or an editable report</h3><p>Link each citation to its source article. Turn results into charts and an interactive report users can revise in plain language or print to PDF.</p></div>
+        </div>
+        <noscript><p class="noscript-note">The chatbot searches coverage, compares counts across periods, and produces cited answers, charts, and editable reports.</p></noscript>
+    </div>
+
+    
+</section>
+
+
+    
+    
+    <section class="process-section">
+        <div class="reveal"><h2>Engineering <em>decisions</em></h2></div>
+        <div class="process-grid"><div class="process-step reveal"><h3>Match the platform’s coverage counts</h3><p>Reworked phrase and Boolean search. Applied the user’s time zone and handled syndicated articles consistently so the chatbot’s counts matched the platform.</p></div><div class="process-step reveal"><h3>Make reports editable</h3><p>Built interactive HTML reports that print to PDF. Users can edit reports in plain language, apply reusable templates, and undo changes. The editor checks the rendered result before saving.</p></div><div class="process-step reveal"><h3>Keep figures traceable</h3><p>Added numbered citations that link to the original articles. Report edits can use figures from retrieved data, the existing report, or the user.</p></div><div class="process-step reveal"><h3>Verify releases across brands</h3><p>Ran real-model and browser checks before rollout, checked changes in the deployed environment, and prepared a one-command rollback. Verified brand-specific model instructions before each release.</p></div></div>
+    </section>
+    
+    
+</article>
+
+<section class="related-work">
+    <div class="section-heading reveal"><div><p class="eyebrow">Keep exploring</p><h2>More things <em>built.</em></h2></div><a href="/projects/" class="text-link">All work <span aria-hidden="true">↗</span></a></div>
+    <div class="projects-grid"><article class="project-card reveal">
+    <a href="/projects/colosensus/" class="project-image-link signal-surface" tabindex="-1" aria-hidden="true">
+<div class="project-visual visual-research" aria-hidden="true">
+    
+        <span class="visual-label">VIDEO CLASSIFICATION / MEDICAL AI</span>
+        <div class="research-visual">
+            <div class="video-frames"><span data-preview-motion></span><span data-preview-motion></span><span data-preview-motion></span></div>
+            <span class="visual-flow-arrow" data-preview-motion>→</span>
+            <div class="neural-model"><div data-preview-motion></div><div data-preview-motion></div><div data-preview-motion></div><span>ST-CNN</span></div>
+            <span class="visual-flow-arrow" data-preview-motion>→</span>
+            <div class="research-result"><strong data-preview-motion>82<span>%</span></strong><small>weighted accuracy</small></div>
+        </div>
+        <span class="visual-footnote">COLOSENSUS / WCTP 2024</span>
+    
+</div>
+</a>
+    <div class="project-card-content">
+        <div class="project-meta"><span>Published research</span><span>WCTP 2024</span></div>
+        <h3><a href="/projects/colosensus/">ColoSensus</a></h3>
+        <p>Spatiotemporal CNN-based Django web application for gastrointestinal disease classification from colonoscopy videos.</p>
+        <div class="tags"><span>Python</span><span>Django</span><span>TensorFlow</span><span>Keras</span></div>
+    </div>
+</article>
+<article class="project-card reveal">
+    <a href="/projects/deepdr/" class="project-image-link signal-surface" tabindex="-1" aria-hidden="true">
+<div class="project-visual visual-deepdr" aria-hidden="true">
+    
+        <span class="visual-label">DEEP LEARNING / HEALTH INFORMATICS</span>
+        <div class="training-visual">
+            <div class="training-label"><span class="tiny-dot" data-preview-motion></span> Model training<small>Illustrative learning curves</small></div>
+            <svg viewBox="0 0 340 150" fill="none">
+                <path d="M25 20V135" class="training-scan" stroke="currentColor" data-preview-motion/>
+                <path d="M25 20V135H325" stroke="currentColor" opacity=".25"/>
+                <path d="M25 100H325M25 65H325M25 30H325" stroke="currentColor" opacity=".08" stroke-dasharray="3 5"/>
+                <path d="M25 120C50 120 50 82 80 76S110 50 145 46S195 31 225 29S280 19 320 21" stroke="currentColor" class="training-curve" pathLength="1" stroke-width="2.5" data-preview-motion/>
+                <path d="M25 125C55 125 55 98 80 91S110 68 145 64S190 50 225 48S280 44 320 45" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" opacity=".5"/>
+                <circle class="training-endpoint" data-preview-motion cx="320" cy="21" r="4" fill="currentColor"/>
+            </svg>
+            <div class="training-stages"><span data-preview-motion>Train</span><span>→</span><span data-preview-motion>Evaluate</span><span>→</span><span data-preview-motion>Export</span></div>
+        </div>
+        <span class="visual-footnote">DEEPDR / RETINAL IMAGE CLASSIFICATION</span>
+    
+</div>
+</a>
+    <div class="project-card-content">
+        <div class="project-meta"><span>Applied machine learning</span><span>Health tech</span></div>
+        <h3><a href="/projects/deepdr/">DeepDR</a></h3>
+        <p>Diabetic retinopathy web app built around a trained-from-scratch deep learning classifier, tuning workflow, learning-curve checks, and exported model integration.</p>
+        <div class="tags"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span></div>
+    </div>
+</article>
+</div>
+</section>
+
+<section class="contact-cta reveal">
+    <div>
+        <h2>Have a project in mind?</h2>
+    </div>
+    <a href="/contact/" class="button button-primary">Get in touch</a>
+</section>
+
+
+    </main>
+    <footer class="site-footer">
+    <div class="footer-wrap">
+        <a href="/" class="footer-name">Seth Saluta</a>
+        <p>Pasig City, Philippines</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/sethjaredsaluta" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            
+            <a href="/static/documents/seth-jared-saluta-resume-2026.pdf" download>Résumé</a>
+            <span class="copyright">© 2026</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

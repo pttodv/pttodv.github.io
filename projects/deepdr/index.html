@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#151515">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Diabetic retinopathy web app built around a trained-from-scratch deep learning classifier, tuning workflow, learning-curve checks, and exported model integration.">
+    <meta property="og:title" content="DeepDR — Seth Saluta">
+    <meta property="og:description" content="Seth Saluta builds AI applications for media intelligence, with work in news retrieval, automated reporting, and multi-region AWS delivery.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://pttodv.github.io/static/images/seth-saluta-portrait.jpg">
+    <title>DeepDR — Seth Saluta</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/dist/css/styles.css">
+    <script src="/static/src/js/signal-field.js" defer></script>
+    <script src="/static/src/js/main.js" defer></script>
+</head>
+<body>
+    <div class="ambient-field" aria-hidden="true"><canvas data-signal-field></canvas></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+        <a href="/" class="brand" aria-label="Seth Saluta, home">
+            <span class="brand-symbol" aria-hidden="true">S.</span>
+            <span>Seth Saluta</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+            <span data-menu-label>Menu</span><span class="menu-lines" aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="/" >Home</a>
+            <a href="/projects/" aria-current="page">Work</a>
+            <a href="/about/" >About</a>
+            <a href="/contact/" class="nav-contact" >Contact</a>
+        </div>
+        <button class="motion-toggle" type="button" data-signal-toggle aria-label="Background animation" aria-pressed="true" title="Pause background animation" hidden>
+            <span class="motion-toggle-icon" aria-hidden="true"></span>
+        </button>
+    </nav>
+</header>
+
+    <main id="main-content" class="page-wrap" data-square-field="quiet" tabindex="-1">
+        
+<article class="case-study">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/projects/">← All work</a><span aria-hidden="true">/</span><span aria-current="page">DeepDR</span></nav>
+    <header class="case-header">
+        <p class="eyebrow">Applied machine learning / Health tech</p>
+        <h1 class="signal-title">DeepDR<span class="signal-title-echo" aria-hidden="true">DeepDR</span></h1>
+        <p>Diabetic retinopathy web app built around a trained-from-scratch deep learning classifier, tuning workflow, learning-curve checks, and exported model integration.</p>
+        <div class="tags"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span></div>
+    </header>
+    
+        
+<section class="project-explainer" aria-labelledby="project-diagram-title">
+    <header class="project-explainer-heading">
+        <p class="eyebrow">The project, explained</p>
+        <h2 id="project-diagram-title">Train a model. Evaluate it. Put it in the app.</h2>
+        <p>DeepDR is a diabetic retinopathy image classifier. The project includes developing the model, checking its learning behavior, and exporting the selected classifier for the web application.</p>
+    </header>
+
+    
+        <div class="project-pipeline signal-surface">
+            <ol class="project-journey" aria-label="DeepDR workflow">
+                
+                <li>
+                    <div class="journey-step-meta"><span class="journey-step-number">01</span><span>Training data</span></div>
+                    <div class="journey-step-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 32s10-17 27-17 27 17 27 17-10 17-27 17S5 32 5 32Z"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="4"/><path d="m32 21 4-5M42 28l8-3M41 39l7 5M23 38l-6 6" opacity=".5"/>
+
+</svg>
+</div>
+                    <h3>Retinal images</h3>
+                    <p>Retinal fundus images are the input for the diabetic retinopathy classification workflow.</p>
+                </li>
+                
+                <li>
+                    <div class="journey-step-meta"><span class="journey-step-number">02</span><span>Development</span></div>
+                    <div class="journey-step-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m16 15 16 9 16-9M16 32l16-8 16 8M16 49l16-8 16 8M16 15v34M48 15v34M32 24v17M16 15l32 34M48 15 16 49" opacity=".5"/><circle cx="16" cy="15" r="5" fill="var(--surface-raised)"/><circle cx="16" cy="32" r="5" fill="var(--surface-raised)"/><circle cx="16" cy="49" r="5" fill="var(--surface-raised)"/><circle cx="32" cy="24" r="5" fill="var(--surface-raised)"/><circle cx="32" cy="41" r="5" fill="var(--surface-raised)"/><circle cx="48" cy="15" r="5" fill="var(--surface-raised)"/><circle cx="48" cy="32" r="5" fill="var(--surface-raised)"/><circle cx="48" cy="49" r="5" fill="var(--surface-raised)"/>
+
+</svg>
+</div>
+                    <h3>Train and tune</h3>
+                    <p>Train the deep learning classifier from scratch and experiment with its hyperparameters.</p>
+                </li>
+                
+                <li>
+                    <div class="journey-step-meta"><span class="journey-step-number">03</span><span>Evaluation</span></div>
+                    <div class="journey-step-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 10v44h45M17 44l9-16 10 3 12-15M17 48l9-12 10 3 12-9"/><path d="M17 20h32M17 32h32M17 44h32" opacity=".25" stroke-dasharray="2 5"/>
+
+</svg>
+</div>
+                    <h3>Compare learning curves</h3>
+                    <p>Compare training and validation behavior to assess performance and look for overfitting.</p>
+                </li>
+                
+                <li>
+                    <div class="journey-step-meta"><span class="journey-step-number">04</span><span>Integration</span></div>
+                    <div class="journey-step-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="7" y="11" width="50" height="42" rx="4"/><path d="M7 22h50M15 17h1M22 17h1M29 17h1M16 32h15M16 40h10M39 34l4 4 7-8"/>
+
+</svg>
+</div>
+                    <h3>Export the selected model</h3>
+                    <p>Select the highest-scoring trained model and export it for predictions in the web application.</p>
+                </li>
+                
+            </ol>
+            <div class="project-diagram-note">
+                
+                <div><h3>When the application makes a prediction</h3><p>The web application uses the selected classifier to predict diabetic retinopathy from a retinal image.</p></div>
+                
+                <ol class="prediction-flow" aria-label="Prediction workflow"><li>Retinal image</li><li>Selected classifier</li><li>Retinopathy prediction</li></ol>
+            </div>
+        </div>
+    
+</section>
+
+
+    
+    <section class="case-body reveal">
+        <div><h2>A classifier trained for the application.</h2></div>
+        <div class="case-narrative">
+            <p>DeepDR is a diabetic retinopathy detection web application built around a custom-trained deep learning image classifier. The project included training the model from scratch for the app&#x27;s prediction workflow, experimenting with hyperparameters, using training and validation curves to assess accuracy behavior and watch for overfitting signals, then exporting the highest-scoring model for use inside the web application.</p>
+            <p>DeepDR connects the full model development cycle to a web application: training from scratch, tuning hyperparameters, inspecting learning curves, and exporting the selected classifier for diabetic retinopathy detection.</p>
+            
+        </div>
+    </section>
+    
+    <section class="case-outcomes reveal" aria-label="Project outcomes">
+        <div><strong>From scratch</strong><h3>Model development</h3><p>Training and experimentation formed part of the project itself.</p></div><div><strong>Learning curves</strong><h3>Evaluation throughout training</h3><p>Training and validation behavior helped assess performance and overfitting.</p></div><div><strong>Model export</strong><h3>From experiment to application</h3><p>The selected trained classifier was exported for the web application.</p></div>
+    </section>
+    
+    
+    
+    
+</article>
+
+<section class="related-work">
+    <div class="section-heading reveal"><div><p class="eyebrow">Keep exploring</p><h2>More things <em>built.</em></h2></div><a href="/projects/" class="text-link">All work <span aria-hidden="true">↗</span></a></div>
+    <div class="projects-grid"><article class="project-card reveal">
+    <a href="/projects/enterprise-media-intelligence-chatbot/" class="project-image-link signal-surface" tabindex="-1" aria-hidden="true">
+<div class="project-visual visual-enterprise" aria-hidden="true">
+    
+        <span class="visual-label">MEDIA INTELLIGENCE WORKFLOW</span>
+        <div class="architecture">
+            <div class="architecture-sources">
+                <span><i data-preview-motion>▤</i> PostgreSQL</span>
+                <span><i data-preview-motion>⌕</i> OpenSearch</span>
+                <span><i data-preview-motion>⇄</i> Platform APIs</span>
+            </div>
+            <div class="architecture-connectors">
+                <i></i><i></i><i></i>
+                <span class="architecture-packet packet-top" data-preview-motion></span>
+                <span class="architecture-packet packet-middle" data-preview-motion></span>
+                <span class="architecture-packet packet-bottom" data-preview-motion></span>
+            </div>
+            <div class="architecture-core">
+                <span class="architecture-mark" data-preview-motion></span>
+                <strong>Claude<br>assistant</strong>
+                <small>FASTAPI + TOOL CALLING</small>
+            </div>
+            <div class="architecture-line">
+                <span class="architecture-packet packet-output" data-preview-motion></span>
+            </div>
+            <div class="architecture-output">
+                <span data-preview-motion>Cited answers</span>
+                <span data-preview-motion>Charts</span>
+                <span data-preview-motion>Editable reports</span>
+            </div>
+        </div>
+    
+</div>
+</a>
+    <div class="project-card-content">
+        <div class="project-meta"><span>Production AI</span><span>Enterprise</span></div>
+        <h3><a href="/projects/enterprise-media-intelligence-chatbot/">Enterprise Media Intelligence Chatbot</a></h3>
+        <p>A Claude-powered assistant that searches news coverage, cites sources, and turns analysis into charts and editable reports.</p>
+        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>OpenSearch</span><span>JavaScript</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Anthropic Claude</span><span>AWS</span><span>Terraform</span></div>
+    </div>
+</article>
+<article class="project-card reveal">
+    <a href="/projects/colosensus/" class="project-image-link signal-surface" tabindex="-1" aria-hidden="true">
+<div class="project-visual visual-research" aria-hidden="true">
+    
+        <span class="visual-label">VIDEO CLASSIFICATION / MEDICAL AI</span>
+        <div class="research-visual">
+            <div class="video-frames"><span data-preview-motion></span><span data-preview-motion></span><span data-preview-motion></span></div>
+            <span class="visual-flow-arrow" data-preview-motion>→</span>
+            <div class="neural-model"><div data-preview-motion></div><div data-preview-motion></div><div data-preview-motion></div><span>ST-CNN</span></div>
+            <span class="visual-flow-arrow" data-preview-motion>→</span>
+            <div class="research-result"><strong data-preview-motion>82<span>%</span></strong><small>weighted accuracy</small></div>
+        </div>
+        <span class="visual-footnote">COLOSENSUS / WCTP 2024</span>
+    
+</div>
+</a>
+    <div class="project-card-content">
+        <div class="project-meta"><span>Published research</span><span>WCTP 2024</span></div>
+        <h3><a href="/projects/colosensus/">ColoSensus</a></h3>
+        <p>Spatiotemporal CNN-based Django web application for gastrointestinal disease classification from colonoscopy videos.</p>
+        <div class="tags"><span>Python</span><span>Django</span><span>TensorFlow</span><span>Keras</span></div>
+    </div>
+</article>
+</div>
+</section>
+
+<section class="contact-cta reveal">
+    <div>
+        <h2>Have a project in mind?</h2>
+    </div>
+    <a href="/contact/" class="button button-primary">Get in touch</a>
+</section>
+
+
+    </main>
+    <footer class="site-footer">
+    <div class="footer-wrap">
+        <a href="/" class="footer-name">Seth Saluta</a>
+        <p>Pasig City, Philippines</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/sethjaredsaluta" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            
+            <a href="/static/documents/seth-jared-saluta-resume-2026.pdf" download>Résumé</a>
+            <span class="copyright">© 2026</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
