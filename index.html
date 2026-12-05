@@ -17,7 +17,7 @@
     <title>Seth Saluta — AI Engineer & Data Scientist</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/static/dist/css/styles.css">
+    <link rel="stylesheet" href="/static/dist/css/styles.css?v=100cfdcd7353">
     <script src="/static/src/js/signal-field.js" defer></script>
     <script src="/static/src/js/main.js" defer></script>
 </head>
@@ -55,7 +55,7 @@
             <span class="hero-name-glitch" data-hero-animation aria-hidden="true">Seth <span class="hero-surname">Saluta</span></span>
         </h1>
         <p class="hero-introduction">I build production AI systems that turn complex data into actionable intelligence.</p>
-        <p class="hero-description">I specialize in media intelligence, connecting Claude to news archives and analytics tools to deliver source-cited answers, charts, and editable reports.</p>
+        <p class="hero-description">I connect AI to your data and tools so your team can get answers with sources, automate reports, and spend less time on repetitive work.</p>
         <div class="button-row">
             <a href="#selected-work" class="button button-primary">See my work</a>
             <a href="/static/documents/seth-jared-saluta-resume-2026.pdf" class="text-link" download>Download résumé</a>
@@ -93,8 +93,8 @@
     <div class="impact-metrics">
 
         <div class="impact-item">
-            <strong><span>Up to</span> 90%</strong>
-            <p>Lower chatbot LLM costs</p>
+            <strong>50%</strong>
+            <p>Less manual prep for recurring reports</p>
         </div>
 
         <div class="impact-item">
@@ -192,16 +192,33 @@
                         <p>Answer customers from your help center. Send questions your assistant can’t resolve to your team with the conversation attached.</p>
                         <figure class="solution-demo">
                             <figcaption>Example support chat</figcaption>
-                            <p class="demo-question">Can I change my shipping address?</p>
+                            <p class="demo-question" data-demo-step="first">Can I change my shipping address?</p>
                             <div class="demo-answer">
-                                <span class="demo-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <span class="demo-avatar" data-demo-step="second"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 4h16v13H9l-5 4V4Z M8 8h8M8 12h5"/>
 
 </svg>
 </span>
-                                <div class="demo-reply">
-                                    <p>Yes, if it hasn’t shipped. Go to Order details and select <strong>Edit address.</strong></p>
-                                    <span class="demo-chip">Verified against the shipping policy</span>
+                                <div class="demo-response">
+                                    <span class="demo-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <div class="demo-reply" data-demo-step="second">
+                                        <p>Yes, as long as the order hasn’t shipped.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="demo-question" data-demo-step="third">It hasn’t shipped. Where do I change it?</p>
+                            <div class="demo-answer">
+                                <span class="demo-avatar" data-demo-step="fourth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4h16v13H9l-5 4V4Z M8 8h8M8 12h5"/>
+
+</svg>
+</span>
+                                <div class="demo-response">
+                                    <span class="demo-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <div class="demo-reply" data-demo-step="fourth">
+                                        <p>Open <strong>Order details</strong> and select <strong>Edit address</strong>.</p>
+                                        <span class="demo-chip">Verified against the shipping policy</span>
+                                    </div>
                                 </div>
                             </div>
                         </figure>
@@ -224,17 +241,17 @@
                         <p>Let people search your app or storefront in plain language. Match their intent against real products, inventory, and filters.</p>
                         <figure class="solution-demo">
                             <figcaption>Example storefront search</figcaption>
-                            <div class="demo-search-query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <div class="demo-search-query" data-demo-step="first"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M13 3H5v18h14V9l-6-6Z M13 3v6h6M8 13h3M8 17h3"/><circle cx="16" cy="16" r="3"/><path d="m18.2 18.2 2.8 2.8"/>
 
 </svg>
 <p>Waterproof tent for two under $150</p></div>
-                            <div class="demo-product">
+                            <div class="demo-product" data-demo-step="third">
                                 <span class="demo-tent" aria-hidden="true"></span>
                                 <div>
                                     <strong>2-person trail tent</strong>
                                     <p>$119 · Waterproof</p>
-                                    <span class="demo-chip">In stock</span>
+                                    <span class="demo-chip" data-demo-step="fourth">In stock</span>
                                 </div>
                             </div>
                         </figure>
@@ -258,19 +275,19 @@
                         <figure class="solution-demo">
                             <figcaption>Example invoice review</figcaption>
                             <div class="demo-pipeline">
-                                <div class="demo-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <div class="demo-file" data-demo-step="first"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M14 3H5v18h14V8l-5-5Z M14 3v5h5M8 12h8M8 16h5"/>
 
 </svg>
 <span>Invoice 1042.pdf</span></div>
-                                <span class="demo-arrow" aria-hidden="true">→</span>
-                                <dl class="demo-fields">
+                                <span class="demo-arrow" data-demo-step="second" aria-hidden="true">→</span>
+                                <dl class="demo-fields" data-demo-step="third">
                                     <div><dt>Vendor</dt><dd>Northline Supply</dd></div>
                                     <div><dt>Total due</dt><dd>$248.50</dd></div>
                                     <div><dt>Due date</dt><dd>Jan 15</dd></div>
                                 </dl>
                             </div>
-                            <span class="demo-chip">Ready for review</span>
+                            <span class="demo-chip" data-demo-step="fourth">Ready for review</span>
                         </figure>
                     </div>
                 </div>
@@ -292,11 +309,11 @@
                         <figure class="solution-demo">
                             <figcaption>Example CRM intake</figcaption>
                             <div class="demo-route">
-                                <div><span>Website inquiry</span><strong>Inventory dashboard</strong></div>
-                                <span class="demo-arrow" aria-hidden="true">→</span>
-                                <div><span>Routed to</span><strong>Sales</strong></div>
+                                <div data-demo-step="first"><span>Website inquiry</span><strong>Inventory dashboard</strong></div>
+                                <span class="demo-arrow" data-demo-step="second" aria-hidden="true">→</span>
+                                <div data-demo-step="third"><span>Routed to</span><strong>Sales</strong></div>
                             </div>
-                            <div class="demo-draft">
+                            <div class="demo-draft" data-demo-step="fourth">
                                 <span class="demo-chip">Draft follow-up</span>
                                 <p>Thanks for reaching out. How do your three stores track inventory today?</p>
                             </div>
@@ -320,11 +337,11 @@
                         <p>Send a weekly digest from your spreadsheet or app data. Highlight changes and flag what needs attention in email or team chat.</p>
                         <figure class="solution-demo">
                             <figcaption>Example weekly operations digest</figcaption>
-                            <div class="demo-metric"><strong>42</strong> orders fulfilled</div>
-                            <div class="demo-chart" role="img" aria-label="Orders fulfilled from Monday through Friday: 6, 7, 5, 10, and 14">
+                            <div class="demo-metric" data-demo-step="first"><strong>42</strong> orders fulfilled</div>
+                            <div class="demo-chart" data-demo-step="second" role="img" aria-label="Orders fulfilled from Monday through Friday: 6, 7, 5, 10, and 14">
                                 <span style="--bar:43%">Mon</span><span style="--bar:50%">Tue</span><span style="--bar:36%">Wed</span><span style="--bar:71%">Thu</span><span style="--bar:100%">Fri</span>
                             </div>
-                            <p class="demo-note"><strong>Restock alert</strong> Two items fell below their reorder point.</p>
+                            <p class="demo-note" data-demo-step="fourth"><strong>Restock alert</strong> Two items fell below their reorder point.</p>
                         </figure>
                     </div>
                 </div>
