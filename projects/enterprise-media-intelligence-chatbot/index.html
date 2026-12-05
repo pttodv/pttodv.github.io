@@ -8,7 +8,7 @@
     <meta name="color-scheme" content="dark">
     <meta name="description" content="A Claude-powered assistant that searches news coverage, cites sources, and turns analysis into charts and editable reports.">
     <meta property="og:title" content="Enterprise Media Intelligence Chatbot — Seth Saluta">
-    <meta property="og:description" content="Seth Saluta builds AI applications for media intelligence, with work in news retrieval, automated reporting, and multi-region AWS delivery.">
+    <meta property="og:description" content="Seth Saluta builds production AI systems, with work in evidence retrieval, automated reporting, and multi-region AWS delivery.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://sethjared.dev/static/images/portfolio-share-preview.jpg">
     <meta property="og:image:width" content="1200">
@@ -60,13 +60,13 @@
         <div><h2>From news coverage to a report analysts can verify.</h2></div>
         <div class="case-narrative">
             <p>I owned the chatbot’s test environment and every release for the July–December 2026 project. My work included setting product priorities, leading tester feedback rounds, reviewing changes, and verifying deployments across two platform brands.</p>
-            <p>Analysts can ask about coverage in plain language and trace the answer back to the original articles. The FastAPI service uses Claude to search and analyze the archive, while a React interface lets users build and revise interactive reports. The system runs across two AWS regions with brand-specific tools and sign-in.</p>
+            <p>The chatbot went from a test tool to a customer-facing feature. Analysts can ask about coverage in plain language, trace answers to original articles, and turn findings into charts and editable reports.</p>
             
         </div>
     </section>
     
     <section class="case-outcomes reveal" aria-label="Project outcomes">
-        <div><strong>69</strong><h3>Rolling backend deployments</h3><p>Recorded in the primary test region from September 28 to December 2, 2026. Each release had a documented rollback.</p></div><div><strong>101</strong><h3>Fixes verified after deployment</h3><p>Used tester feedback and checked chatbot answers against the data returned by its tools to identify issues.</p></div><div><strong>27 of 27</strong><h3>Reports matched the saved design</h3><p>In pre-release checks, 13 reports on the stronger model and 14 on the faster model followed the saved template.</p></div>
+        <div><strong>Up to 90%</strong><h3>Lower LLM costs</h3><p>Reduced model costs on repeated analytical requests with Claude prompt caching and tighter context assembly.</p></div><div><strong>35–61 s</strong><h3>For article-by-article answers</h3><p>Matched release checks took 141–174 seconds before I integrated a teammate’s bulk article-reading service.</p></div><div><strong>2</strong><h3>AWS regions</h3><p>Launched the assistant for a second platform brand in a separate region with its own sign-in and tools.</p></div>
     </section>
     
     
@@ -179,9 +179,41 @@
 
     
     
-    <section class="process-section">
-        <div class="reveal"><h2>Engineering <em>decisions</em></h2></div>
-        <div class="process-grid"><div class="process-step reveal"><h3>Match the platform’s coverage counts</h3><p>Reworked phrase and Boolean search. Applied the user’s time zone and handled syndicated articles consistently so the chatbot’s counts matched the platform.</p></div><div class="process-step reveal"><h3>Make reports editable</h3><p>Built interactive HTML reports that print to PDF. Users can edit reports in plain language, apply reusable templates, and undo changes. The editor checks the rendered result before saving.</p></div><div class="process-step reveal"><h3>Keep figures traceable</h3><p>Added numbered citations that link to the original articles. Report edits can use figures from retrieved data, the existing report, or the user.</p></div><div class="process-step reveal"><h3>Verify releases across brands</h3><p>Ran real-model and browser checks before rollout, checked changes in the deployed environment, and prepared a one-command rollback. Verified brand-specific model instructions before each release.</p></div></div>
+    <section class="process-section" aria-labelledby="technical-design">
+        <div class="reveal"><h2 id="technical-design">Technical <em>design</em></h2></div>
+        <div class="process-grid">
+
+            <section class="process-step reveal">
+                <h3>Agent orchestration and tool execution</h3>
+                <p>A streaming FastAPI service runs a Claude tool-calling loop over archive search, platform APIs, and analysis tools. Independent calls run concurrently, while dependent calls run in order. The bulk article-reading integration lets the assistant gather evidence from hundreds of articles in one request.</p>
+            </section>
+
+            <section class="process-step reveal">
+                <h3>Authentication and data access</h3>
+                <p>The backend verifies the user’s identity and adds their tenant scope to every archive query. Platform lookups use the signed-in user’s permissions, and code runs in a sandbox scoped to the user and conversation. The backend supplies identity fields and marks retrieved text as untrusted data.</p>
+            </section>
+
+            <section class="process-step reveal">
+                <h3>Context management and prompt caching</h3>
+                <p>Stable tool definitions and system instructions form a shared cache prefix. User-specific context follows it. A token budget limits the history sent with each request. The system summarizes older tool results and can retrieve the original evidence when a follow-up question needs it.</p>
+            </section>
+
+            <section class="process-step reveal">
+                <h3>Evaluation and answer grounding</h3>
+                <p>I replayed real questions and compared answers with tool results. I aligned coverage counts with the platform’s time-zone and syndication rules. After preserving access to earlier tool results in long chats, incorrect retractions fell from five to one in a replay of 17 beta questions.</p>
+            </section>
+
+            <section class="process-step reveal">
+                <h3>Report generation and editing</h3>
+                <p>The model turns plain-language edits into typed operations on a structured report. Code validates the changes and redraws the HTML from a reusable template. Figures and links must come from retrieved evidence, the report, or the user. A browser checks the rendered layout before saving, and version history supports undo.</p>
+            </section>
+
+            <section class="process-step reveal">
+                <h3>AWS infrastructure and release strategy</h3>
+                <p>The service runs on Amazon ECS with Fargate across two AWS regions. I used Terraform for the second region, ran real-model and browser checks before rolling releases, verified changes after rollout, and prepared a rollback for each release.</p>
+            </section>
+
+        </div>
     </section>
     
     
