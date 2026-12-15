@@ -4,70 +4,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A cinematic workshop site with an interactive vehicle specification. Portfolio concept by Seth Saluta.">
+    <meta name="description" content="Explore a restored sports car through a full-screen gallery and interactive build notes. Portfolio concept by Seth Saluta.">
     <title>Apex Motor House — Website concept</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/static/site-examples/styles.css">
-    <script src="/static/src/js/website-samples.js" defer></script>
+    <link rel="stylesheet" href="/static/site-examples/styles.css?v=2">
+    <link rel="stylesheet" href="/static/site-examples/apex.css">
+    <script src="/static/site-examples/apex.js" defer></script>
 </head>
-<body class="motor-site">
+<body id="top">
     <a class="skip-link" href="#sample-content">Skip to content</a>
-    <div class="sample-ribbon">
-        <a href="/#website-development"><span aria-hidden="true">←</span> Seth Saluta</a>
-        <span>Portfolio concept</span>
-    </div>
 
-<header class="sample-nav shell">
-    <a class="motor-logo" href="#sample-content">APEX<span>.</span><small>MOTOR HOUSE</small></a>
-    <nav aria-label="Apex Motor House">
-        <a href="#build">The build</a>
-        <a href="#workshop">Workshop</a>
-    </nav>
+
+<header>
+    <a class="mark" href="#top" aria-label="Apex Motor House">
+        <svg viewBox="0 0 126 28" width="116" aria-hidden="true" fill="currentColor">
+            <path d="M0 27 24 1h11l3 26h-9l-1.5-18-9 10h8l.6 8zm39 0 8-26h24l4 5-4 12H52l-3 9zm15-16h10l1-3H55zm17 16 8-26h24l-6 7H86l-1 3h10l-5 6h-7l-1 3h9l-6 7z"/>
+            <path fill="#ff7134" d="m88 27 16-14-6-6 6-6 7 8 8-8h7l-12 14 10 12h-12l-5-7-8 7z"/>
+        </svg>Motor House
+    </a>
+    <nav aria-label="Apex"><a href="#build">The build</a><a href="#workshop">Workshop</a></nav>
+    <a class="exit" href="/#website-development">Portfolio ↗</a>
 </header>
 <main id="sample-content">
-    <section class="motor-hero">
-        <img src="/static/images/website-samples/apex-road.webp" alt="Graphite rally coupe on a wet mountain road" width="1672" height="941" fetchpriority="high">
-        <div class="shell motor-hero-content">
-            <p class="sample-kicker">Independent restoration workshop</p>
-            <h1>Take the<br> long way<br> <em>home.</em></h1>
-            <p>Classic sports cars rebuilt for the roads you actually want to drive.</p>
-            <a class="sample-button" href="#build">Explore the build <span aria-hidden="true">↓</span></a>
+    <section class="gallery" aria-label="Granite Touring gallery" aria-roledescription="carousel">
+        <div class="frames">
+            <img src="/static/images/website-samples/apex-road.webp" alt="Graphite rally coupe on a wet mountain road" data-caption="Alpine pass" fetchpriority="high">
+            <img src="/static/images/website-samples/apex-lamp.webp" alt="Warm headlamp and rain on the graphite paint" data-caption="Front detail" aria-hidden="true" fetchpriority="low">
+            <img src="/static/images/website-samples/apex-cabin.webp" alt="Leather steering wheel and analog gauges" data-caption="Cockpit" aria-hidden="true" fetchpriority="low">
         </div>
-        <p class="motor-hero-caption">AR-01 <span>Granite Touring</span></p>
+        <div class="title">
+            <p class="serial">AR–01 <span></span> Road series</p>
+            <h1>Granite<br>Touring</h1>
+        </div>
+        <div class="rail">
+            <a href="#build"><span class="circle">↓</span> Explore the build</a>
+            <div class="controls" hidden>
+                <span class="serial counter" aria-live="polite" aria-atomic="true"><span id="caption">Alpine pass</span> <b>01</b> / 03</span>
+                <button class="circle" aria-label="Previous photo">←</button>
+                <button class="circle" aria-label="Next photo">→</button>
+            </div>
+        </div>
     </section>
-    <section id="build" class="shell sample-section motor-build" aria-labelledby="motor-build-title">
-        <div>
-            <p class="sample-kicker">Featured restoration</p>
-            <h2 id="motor-build-title">Granite Touring</h2>
-            <p>A lightweight road build with a rebuilt engine, a hand-trimmed cabin, and suspension tuned for uneven mountain roads.</p>
-        </div>
-        <div>
-            <dl class="motor-specs">
+    <section id="build">
+        <div class="notes">
+            <p class="serial">01 <span></span> Build notes</p>
+            <h2>Take the long<br>way home.</h2>
+            <p>We rebuilt this lightweight coupé for uneven mountain roads. A short shift, a little more suspension travel and a clear view of the next bend.</p>
+            <dl>
                 <div><dt>Engine</dt><dd>2.8 L</dd></div>
                 <div><dt>Output</dt><dd>228 hp</dd></div>
                 <div><dt>Gearbox</dt><dd>6-speed</dd></div>
             </dl>
             <details><summary>Powertrain</summary><p>A naturally aspirated flat-six, paired with a close-ratio manual and a limited-slip differential.</p></details>
-            <details><summary>Chassis &amp; brakes</summary><p>Adjustable road dampers, reinforced mounting points, and four-piston front calipers.</p></details>
-            <details><summary>Cabin &amp; finish</summary><p>Graphite paint, charcoal woven upholstery, and an analog instrument cluster.</p></details>
+            <details><summary>Chassis &amp; brakes</summary><p>Adjustable road dampers, reinforced mounting points and four-piston front calipers.</p></details>
+            <details><summary>Cabin &amp; finish</summary><p>Graphite paint, charcoal woven upholstery and a hand-stitched leather wheel.</p></details>
         </div>
+        <figure><img src="/static/images/website-samples/apex-cabin.webp" alt="Inside the restored coupé"></figure>
     </section>
-    <section id="workshop" class="motor-workshop">
-        <div class="shell sample-section">
-            <h2>In the workshop</h2>
-            <div class="motor-services">
-                <div><h3>Restoration</h3><p>Strip the car to its shell, repair the metalwork, and rebuild it from the ground up.</p></div>
-                <div><h3>Touring upgrades</h3><p>Tune the suspension, brakes, and cooling for the roads and distances you drive.</p></div>
-                <div><h3>Workshop care</h3><p>Keep a finished build road-ready with seasonal inspections and maintenance.</p></div>
-            </div>
+    <section id="workshop">
+        <p class="serial">02 <span></span> Inside Apex</p>
+        <h2>The workshop</h2>
+        <div class="services">
+            <div><h3>Restoration</h3><p>From bare metal to a finished car, we rebuild each panel around the original lines.</p></div>
+            <div><h3>Touring upgrades</h3><p>We tune the suspension, brakes and cooling for the roads you drive.</p></div>
+            <div><h3>Workshop care</h3><p>Seasonal inspections and maintenance keep a finished build road-ready.</p></div>
         </div>
     </section>
 </main>
+<footer><a href="/#website-development">← More concepts by Seth Saluta</a><a href="#top">Back to gallery ↑</a></footer>
 
-    <footer class="sample-footer shell">
-        <strong>Apex Motor House</strong>
-        <a href="/#website-development">More website examples <span aria-hidden="true">↗</span></a>
-    </footer>
 
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6148b0dc11b1479e9687de2c13916303"}'></script>

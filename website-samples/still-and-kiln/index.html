@@ -4,83 +4,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A ceramics storefront with a product collection and shopping bag. Portfolio concept by Seth Saluta.">
+    <meta name="description" content="Shop a styled table, search the ceramics collection and try the sliding shopping bag. Portfolio concept by Seth Saluta.">
     <title>Still &amp; Kiln — Website concept</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/static/site-examples/styles.css">
-    <script src="/static/src/js/website-samples.js" defer></script>
+    <link rel="stylesheet" href="/static/site-examples/styles.css?v=2">
+    <link rel="stylesheet" href="/static/site-examples/kiln.css">
+    <script src="/static/site-examples/kiln.js" defer></script>
 </head>
-<body class="shop-site">
+<body id="top">
     <a class="skip-link" href="#sample-content">Skip to content</a>
-    <div class="sample-ribbon">
-        <a href="/#website-development"><span aria-hidden="true">←</span> Seth Saluta</a>
-        <span>Portfolio concept</span>
-    </div>
 
-<header class="sample-nav shell">
-    <a class="shop-logo" href="#sample-content">Still <i>&amp;</i> Kiln</a>
-    <nav aria-label="Still &amp; Kiln">
-        <a href="#collection">Collection</a>
-        <a href="#studio">Studio</a>
-        <button class="shop-bag-button" type="button" aria-haspopup="dialog" data-open-bag hidden>Bag <span data-bag-count>0</span></button>
-    </nav>
+
+<div class="notice">Handmade in small batches &nbsp; ✳ &nbsp; Manila, Philippines</div>
+<header>
+    <nav aria-label="Still and Kiln"><a href="#collection">Shop</a><a href="#studio">Our studio</a></nav>
+    <a class="wordmark" href="#top">Still <i>&amp;</i> Kiln</a>
+    <div class="tools">
+        <button id="search" aria-label="Search collection" hidden>
+            <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+        </button>
+        <button aria-label="Open shopping bag" aria-haspopup="dialog" data-open-bag hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7Zm4 2V5a4 4 0 1 1 8 0v4"/></svg>
+            <span>Bag</span> (<span data-bag-count>0</span>)
+        </button>
+    </div>
 </header>
 <main id="sample-content">
-    <section class="shell shop-hero">
-        <div class="shop-hero-content">
-            <p class="sample-kicker">Small-batch stoneware</p>
-            <h1>Objects for<br><em>slow mornings.</em></h1>
-            <p>Hand-finished ceramics for the first coffee, the shared table, and everything in between.</p>
-            <a href="#collection" class="sample-button">Shop the collection <span aria-hidden="true">↘</span></a>
+    <section class="edit">
+        <div class="scene">
+            <img src="/static/images/website-samples/still-kiln-collection.webp" width="1672" height="941" alt="Handmade mug, moss-green bowl and clay vase on linen" fetchpriority="high">
+            <div class="pins" hidden>
+
+                <button class="pin" data-view="Dawn Mug" aria-label="View Dawn Mug" aria-haspopup="dialog"><span>+</span></button>
+
+                <button class="pin" data-view="Moss Bowl" aria-label="View Moss Bowl" aria-haspopup="dialog"><span>+</span></button>
+
+                <button class="pin" data-view="Clay Bud Vase" aria-label="View Clay Bud Vase" aria-haspopup="dialog"><span>+</span></button>
+
+                <span>Tap a piece to explore</span>
+            </div>
         </div>
-        <img src="/static/images/website-samples/still-kiln-collection.webp" alt="Handmade mug, moss-green bowl, and clay vase on a linen-covered table" width="1672" height="941" fetchpriority="high">
+        <div class="story">
+            <svg class="sprig" aria-hidden="true" width="86" height="78" viewBox="0 0 90 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.35">
+                <path d="M36 75Q35 45 64 10M41 50Q38 33 28 22M50 30Q51 23 46 15M37 61Q48 49 64 49M46 41Q59 33 73 34"/>
+                <path d="M41 51Q23 45 16 28Q33 28 41 51ZM39 38Q22 28 23 13Q37 20 39 38ZM50 30Q38 20 45 3Q53 16 50 30ZM55 22Q58 7 71 4Q67 16 55 22ZM54 37Q66 23 81 32Q69 38 54 37ZM41 57Q56 43 74 50Q58 61 41 57Z"/>
+            </svg>
+            <h1>Objects for<br><i>slow mornings</i></h1>
+            <p>Hand-finished stoneware for the first coffee of the day and the meals that bring us together.</p>
+            <a href="#collection">Shop the collection &nbsp; ↓</a>
+        </div>
     </section>
-    <section id="collection" class="shell sample-section shop-collection" aria-labelledby="collection-title">
-        <div class="shop-collection-heading">
-            <h2 id="collection-title">Everyday pieces</h2>
-            <p>Made by hand in small batches.</p>
+    <section id="collection">
+        <div class="collection-head">
+            <h2>Everyday pieces</h2>
+            <div class="filters" hidden>
+                <div role="group" aria-label="Category">
+                    <button aria-pressed="true">All</button>
+                    <button aria-pressed="false">Drinkware</button>
+                    <button aria-pressed="false">Tableware</button>
+                    <button aria-pressed="false">Vases</button>
+                </div>
+                <input type="search" aria-label="Search ceramics" placeholder="Search pieces…">
+            </div>
         </div>
-        <div class="shop-products">
-            <article class="shop-product">
-                <img src="/static/images/website-samples/dawn-mug.webp" alt="Cream-speckled stoneware mug" width="900" height="900" loading="lazy">
-                <div><h3>Dawn Mug</h3><p>Oat glaze · 320 ml</p></div>
-                <div class="shop-product-action"><strong>₱690</strong><button type="button" data-add-item="Dawn Mug" data-price="690" aria-label="Add Dawn Mug to bag" hidden>Add to bag</button></div>
+        <p class="sr" role="status" id="result"></p>
+        <div class="products">
+
+            <article data-category="Drinkware" data-name="Dawn Mug" data-price="690" data-description="A generous handle and a softly rounded lip for that first cup. Tiny iron flecks show through the milk-white glaze.">
+                <div class="product-shot">
+                    <img src="/static/images/website-samples/dawn-mug.webp" alt="Cream-speckled stoneware mug" width="900" height="900" loading="lazy">
+                    <button class="view" data-view="Dawn Mug" aria-label="Quick view Dawn Mug" aria-haspopup="dialog" hidden><span>Quick view</span></button>
+                </div>
+                <div class="info"><h3>Dawn Mug</h3><span>₱690</span></div>
+                <p>Oat glaze · 320 ml</p>
+                <button class="add" data-add-item="Dawn Mug" aria-label="Add Dawn Mug to bag" hidden>+ Add to bag</button>
             </article>
-            <article class="shop-product">
-                <img src="/static/images/website-samples/moss-bowl.webp" alt="Shallow moss-green serving bowl" width="900" height="900" loading="lazy">
-                <div><h3>Moss Bowl</h3><p>Olive glaze · 24 cm</p></div>
-                <div class="shop-product-action"><strong>₱1,480</strong><button type="button" data-add-item="Moss Bowl" data-price="1480" aria-label="Add Moss Bowl to bag" hidden>Add to bag</button></div>
+
+            <article data-category="Tableware" data-name="Moss Bowl" data-price="1480" data-description="A wide, low bowl for sharing fruit or a salad. The olive glaze pools a little darker at the base.">
+                <div class="product-shot">
+                    <img src="/static/images/website-samples/moss-bowl.webp" alt="Shallow moss-green serving bowl" width="900" height="900" loading="lazy">
+                    <button class="view" data-view="Moss Bowl" aria-label="Quick view Moss Bowl" aria-haspopup="dialog" hidden><span>Quick view</span></button>
+                </div>
+                <div class="info"><h3>Moss Bowl</h3><span>₱1,480</span></div>
+                <p>Olive glaze · 24 cm</p>
+                <button class="add" data-add-item="Moss Bowl" aria-label="Add Moss Bowl to bag" hidden>+ Add to bag</button>
             </article>
-            <article class="shop-product">
-                <img src="/static/images/website-samples/clay-vase.webp" alt="Rounded terracotta vase" width="900" height="900" loading="lazy">
-                <div><h3>Clay Bud Vase</h3><p>Terracotta · 12 cm</p></div>
-                <div class="shop-product-action"><strong>₱890</strong><button type="button" data-add-item="Clay Bud Vase" data-price="890" aria-label="Add Clay Bud Vase to bag" hidden>Add to bag</button></div>
+
+            <article data-category="Vases" data-name="Clay Bud Vase" data-price="890" data-description="A narrow neck holds a single stem upright. The outside is left bare to show the fine grain of the clay.">
+                <div class="product-shot">
+                    <img src="/static/images/website-samples/clay-vase.webp" alt="Rounded terracotta vase" width="900" height="900" loading="lazy">
+                    <button class="view" data-view="Clay Bud Vase" aria-label="Quick view Clay Bud Vase" aria-haspopup="dialog" hidden><span>Quick view</span></button>
+                </div>
+                <div class="info"><h3>Clay Bud Vase</h3><span>₱890</span></div>
+                <p>Terracotta · 12 cm</p>
+                <button class="add" data-add-item="Clay Bud Vase" aria-label="Add Clay Bud Vase to bag" hidden>+ Add to bag</button>
             </article>
+
+            <article data-category="Tableware" data-name="Dune Plates" data-price="1650" data-description="Two shallow plates with gently lifted rims. Subtle speckles and a warm sand glaze make each pair a little different.">
+                <div class="product-shot">
+                    <img src="/static/images/website-samples/dune-plate.webp" alt="Two stacked stoneware plates in a sandy glaze" width="900" height="900" loading="lazy">
+                    <button class="view" data-view="Dune Plates" aria-label="Quick view Dune Plates" aria-haspopup="dialog" hidden><span>Quick view</span></button>
+                </div>
+                <div class="info"><h3>Dune Plates</h3><span>₱1,650</span></div>
+                <p>Sand glaze · Set of two</p>
+                <button class="add" data-add-item="Dune Plates" aria-label="Add Dune Plates to bag" hidden>+ Add to bag</button>
+            </article>
+
         </div>
-        <p class="sample-sr-only" role="status" data-shop-status></p>
+        <div id="empty" hidden>No pieces match your search. <button>Clear filters</button></div>
     </section>
-    <section id="studio" class="shop-studio">
-        <div class="shell sample-section">
-            <h2>From the studio</h2>
-            <p>Natural clay and layered glazes make every piece a little different. The collection is designed to be used every day.</p>
+    <section id="studio">
+        <div class="story">
+            <h2>From <i>the studio</i></h2>
+            <p>We throw each piece on the wheel, trim the foot by hand and let it dry slowly. Look closely and you’ll see where the glaze settled into the marks left by our fingers.</p>
+            <a href="#top">Return to the table ↑</a>
         </div>
+        <img src="/static/images/website-samples/kiln-studio.webp" alt="A potter shaping a bowl by hand on a wheel" loading="lazy" width="1536" height="1024">
     </section>
 </main>
-<dialog class="shop-bag" data-bag-dialog aria-labelledby="bag-title">
-    <div class="shop-bag-header">
+<footer><a class="wordmark" href="#top">Still <i>&amp;</i> Kiln</a><a href="/#website-development">Portfolio concept by Seth Saluta ↗</a></footer>
+<dialog id="quick" aria-labelledby="item-title">
+    <form method="dialog"><button autofocus aria-label="Close product">×</button></form>
+    <div class="quick-content">
+        <img alt="">
+        <div>
+            <h2 id="item-title"></h2>
+            <p class="finish"></p>
+            <p class="description"></p>
+            <button class="solid"></button>
+        </div>
+    </div>
+</dialog>
+<dialog id="bag" aria-labelledby="bag-title" data-bag-dialog>
+    <div class="info">
         <h2 id="bag-title">Your bag</h2>
-        <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+        <form method="dialog"><button autofocus aria-label="Close bag">×</button></form>
     </div>
     <p data-bag-empty>Your bag is empty.</p>
-    <ul data-bag-items></ul>
-    <div class="shop-bag-total"><span>Subtotal</span> <strong data-bag-total>₱0</strong></div>
-    <p>Demo shopping bag. Purchases are unavailable.</p>
+    <ul></ul>
+    <div class="info" aria-live="polite"><span>Subtotal</span> <strong data-bag-total>₱0</strong></div>
+    <form method="dialog"><button class="solid">Continue browsing</button></form>
+    <p>Portfolio demo. No orders or payments.</p>
 </dialog>
+<template id="line">
+    <li>
+        <img alt="">
+        <div>
+            <div class="info"><h3></h3><span></span></div>
+            <div class="info"><div class="quantity"><button>−</button><span></span><button>+</button></div><button>Remove</button></div>
+        </div>
+    </li>
+</template>
 
-    <footer class="sample-footer shell">
-        <strong>Still &amp; Kiln</strong>
-        <a href="/#website-development">More website examples <span aria-hidden="true">↗</span></a>
-    </footer>
 
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6148b0dc11b1479e9687de2c13916303"}'></script>

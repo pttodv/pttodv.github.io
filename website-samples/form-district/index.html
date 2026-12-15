@@ -4,70 +4,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A strength studio site with a filterable class schedule. Portfolio concept by Seth Saluta.">
+    <meta name="description" content="Meet the coaches, filter the class schedule and compare studio memberships. Portfolio concept by Seth Saluta.">
     <title>Form District — Website concept</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/static/site-examples/styles.css">
-    <script src="/static/src/js/website-samples.js" defer></script>
+    <link rel="stylesheet" href="/static/site-examples/styles.css?v=2">
+    <link rel="stylesheet" href="/static/site-examples/form.css">
+    <script src="/static/site-examples/form.js" defer></script>
 </head>
-<body class="fitness-site">
+<body id="top">
     <a class="skip-link" href="#sample-content">Skip to content</a>
-    <div class="sample-ribbon">
-        <a href="/#website-development"><span aria-hidden="true">←</span> Seth Saluta</a>
-        <span>Portfolio concept</span>
-    </div>
 
-<header class="sample-nav shell">
-    <a class="fitness-logo" href="#sample-content"><span aria-hidden="true">//</span> FORM DISTRICT</a>
-    <nav aria-label="Form District">
-        <a href="#training">Training</a>
-        <a class="sample-button" href="#classes">See classes <span aria-hidden="true">↗</span></a>
-    </nav>
+
+<header>
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Form District</a>
+    <nav aria-label="Form District"><a href="#classes">Schedule</a><a href="#training">Coaches</a><a href="#plans">Membership</a></nav>
+    <a class="pill" href="#plans">Get started ↗</a>
 </header>
 <main id="sample-content">
-    <section class="fitness-hero">
-        <div class="shell fitness-hero-layout">
-            <div class="fitness-hero-content">
-                <p class="sample-kicker">Strength &amp; conditioning studio</p>
-                <h1>GET<br><em>STRONGER.</em></h1>
-                <p>Coach-led strength and conditioning in small groups, with room to train at your own pace.</p>
-                <a class="sample-button" href="#classes">Find your class <span aria-hidden="true">↘</span></a>
+    <section class="poster">
+        <div class="shot">
+            <img src="/static/images/website-samples/form-training.webp" alt="Athlete pulling a weighted sled in the studio" width="1448" height="1086" fetchpriority="high">
+        </div>
+        <h1>Get<br><span>Stronger</span></h1>
+        <a class="sticker" href="#plans"><span>First class</span><strong>₱350</strong></a>
+        <div class="intro">
+            <p>Small-group strength training in Manila.<br>Come as you are. We’ll spot you.</p>
+            <a class="pill" href="#classes">Find a class <span>↓</span></a>
+        </div>
+        <svg class="scribble" viewBox="0 0 220 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12Q80 15 116 65C142 108 68 95 93 55S186 45 207 95L207 61M207 95L174 85"/></svg>
+    </section>
+    <div class="tape">
+        <div aria-hidden="true"><span>Strength <b>✳</b> Conditioning <b>✳</b> Team training <b>✳</b> Barbell basics <b>✳</b> Strength <b>✳</b> Conditioning <b>✳</b> Team training <b>✳</b> Barbell basics <b>✳</b> </span><span>Strength <b>✳</b> Conditioning <b>✳</b> Team training <b>✳</b> Barbell basics <b>✳</b> Strength <b>✳</b> Conditioning <b>✳</b> Team training <b>✳</b> Barbell basics <b>✳</b> </span></div>
+        <button aria-label="Pause scrolling text" hidden>?</button>
+    </div>
+    <section id="classes" class="block" data-class-schedule>
+        <div>
+            <h2>Class<br> lineup</h2>
+            <div class="filters" role="group" aria-label="Filter classes by day" data-class-filters hidden>
+                <button data-day="all" aria-pressed="true">All</button>
+                <button data-day="mon" aria-pressed="false">Mon</button>
+                <button data-day="wed" aria-pressed="false">Wed</button>
+                <button data-day="sat" aria-pressed="false">Sat</button>
             </div>
-            <img src="/static/images/website-samples/form-training.webp" alt="Athlete pulling a weighted sled in a blue-lit gym" width="1448" height="1086" fetchpriority="high">
+            <p class="sr" role="status" data-class-status></p>
+        </div>
+        <div>
+            <p class="label">Every week &nbsp; / &nbsp; Manila time</p>
+            <ul class="fitness-classes">
+                <li data-session-day="mon"><span>Mon · 6:30 AM</span><strong>Strength Lab</strong><span>45 min · All levels</span></li>
+                <li data-session-day="mon"><span>Mon · 6:00 PM</span><strong>Conditioning</strong><span>45 min · All levels</span></li>
+                <li data-session-day="wed"><span>Wed · 7:00 AM</span><strong>Strength Lab</strong><span>45 min · All levels</span></li>
+                <li data-session-day="wed"><span>Wed · 6:30 PM</span><strong>Barbell Basics</strong><span>60 min · Beginner</span></li>
+                <li data-session-day="sat"><span>Sat · 9:00 AM</span><strong>Team Session</strong><span>60 min · All levels</span></li>
+            </ul>
         </div>
     </section>
-    <section class="shell sample-section fitness-schedule" id="classes" aria-labelledby="fitness-schedule-title" data-class-schedule>
-        <div class="fitness-schedule-header">
-            <div><p class="sample-kicker">Weekly timetable</p><h2 id="fitness-schedule-title">Find your session.</h2></div>
-            <div class="fitness-filters" role="group" aria-label="Filter classes by day" data-class-filters hidden>
-                <button type="button" data-day="all" aria-pressed="true">All</button>
-                <button type="button" data-day="mon" aria-pressed="false">Mon</button>
-                <button type="button" data-day="wed" aria-pressed="false">Wed</button>
-                <button type="button" data-day="sat" aria-pressed="false">Sat</button>
-            </div>
-        </div>
-        <ul class="fitness-classes">
-            <li data-session-day="mon"><span>Mon · 6:30 AM</span><strong>Strength Lab</strong><span>45 min · All levels</span></li>
-            <li data-session-day="mon"><span>Mon · 6:00 PM</span><strong>Conditioning</strong><span>45 min · All levels</span></li>
-            <li data-session-day="wed"><span>Wed · 7:00 AM</span><strong>Strength Lab</strong><span>45 min · All levels</span></li>
-            <li data-session-day="wed"><span>Wed · 6:30 PM</span><strong>Barbell Basics</strong><span>60 min · Beginner</span></li>
-            <li data-session-day="sat"><span>Sat · 9:00 AM</span><strong>Team Session</strong><span>60 min · All levels</span></li>
-        </ul>
-        <p class="sample-sr-only" role="status" data-class-status></p>
+    <section id="training" class="block">
+        <h2>Meet the <em>coaches</em></h2>
+        <article>
+            <img src="/static/images/website-samples/coach-ines.webp" width="1122" height="1402" loading="lazy" alt="Coach Ines in the gym">
+            <h3>Ines Cruz</h3>
+            <p>Conditioning &amp; team training</p>
+            <p>Ines pairs short sled sprints with partner drills. She’ll help you find a pace you can hold to the last round.</p>
+        </article>
+        <article>
+            <img src="/static/images/website-samples/coach-nico.webp" width="1122" height="1402" loading="lazy" alt="Coach Nico at the squat rack">
+            <h3>Nico Reyes</h3>
+            <p>Strength Lab &amp; Barbell Basics</p>
+            <p>Nico teaches your first squat with an empty bar. When you’re ready, he’ll help you build up the weight week by week.</p>
+        </article>
     </section>
-    <section id="training" class="fitness-training">
-        <div class="shell sample-section">
-            <h2>Train with a coach.</h2>
-            <p>Start with Barbell Basics to learn the fundamental lifts. Strength Lab builds on them week by week, while Conditioning focuses on stamina and movement.</p>
-            <a class="sample-button" href="#classes">View the timetable <span aria-hidden="true">↑</span></a>
+    <section class="block" id="plans">
+        <div>
+            <h2>Pick your<br> pace</h2>
+            <p>Try your first class for <strong>₱350</strong>.</p>
+            <p>After that, choose a monthly pass.</p>
+        </div>
+        <div>
+            <div class="picker" hidden>
+                <label for="visits">Classes per month</label>
+                <input id="visits" type="range" min="1" max="20" value="8">
+                <output for="visits">8</output>
+            </div>
+            <dl>
+                <div data-rate="500"><dt>Drop-in</dt><dd>₱500 per class</dd></div>
+                <div data-rate="3200"><dt>8 classes</dt><dd>₱3,200 per month</dd></div>
+                <div data-rate="4500"><dt>Unlimited</dt><dd>₱4,500 per month</dd></div>
+            </dl>
+            <p class="estimate" role="status"></p>
+            <a class="pill" href="#classes">See schedule ↑</a>
         </div>
     </section>
 </main>
+<footer><a class="logo" href="#top"><i aria-hidden="true"></i>Form District</a><a href="/#website-development">Seth Saluta &nbsp; / &nbsp; Portfolio concept ↗</a></footer>
 
-    <footer class="sample-footer shell">
-        <strong>Form District</strong>
-        <a href="/#website-development">More website examples <span aria-hidden="true">↗</span></a>
-    </footer>
 
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6148b0dc11b1479e9687de2c13916303"}'></script>
