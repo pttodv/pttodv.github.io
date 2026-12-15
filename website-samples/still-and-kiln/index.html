@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A ceramics storefront with a product collection and shopping bag. Portfolio concept by Seth Saluta.">
+    <title>Still &amp; Kiln — Website concept</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/site-examples/styles.css">
+    <script src="/static/src/js/website-samples.js" defer></script>
+</head>
+<body class="shop-site">
+    <a class="skip-link" href="#sample-content">Skip to content</a>
+    <div class="sample-ribbon">
+        <a href="/#website-development"><span aria-hidden="true">←</span> Seth Saluta</a>
+        <span>Portfolio concept</span>
+    </div>
+
+<header class="sample-nav shell">
+    <a class="shop-logo" href="#sample-content">Still <i>&amp;</i> Kiln</a>
+    <nav aria-label="Still &amp; Kiln">
+        <a href="#collection">Collection</a>
+        <a href="#studio">Studio</a>
+        <button class="shop-bag-button" type="button" aria-haspopup="dialog" data-open-bag hidden>Bag <span data-bag-count>0</span></button>
+    </nav>
+</header>
+<main id="sample-content">
+    <section class="shell shop-hero">
+        <div class="shop-hero-content">
+            <p class="sample-kicker">Small-batch stoneware</p>
+            <h1>Objects for<br><em>slow mornings.</em></h1>
+            <p>Hand-finished ceramics for the first coffee, the shared table, and everything in between.</p>
+            <a href="#collection" class="sample-button">Shop the collection <span aria-hidden="true">↘</span></a>
+        </div>
+        <img src="/static/images/website-samples/still-kiln-collection.webp" alt="Handmade mug, moss-green bowl, and clay vase on a linen-covered table" width="1672" height="941" fetchpriority="high">
+    </section>
+    <section id="collection" class="shell sample-section shop-collection" aria-labelledby="collection-title">
+        <div class="shop-collection-heading">
+            <h2 id="collection-title">Everyday pieces</h2>
+            <p>Made by hand in small batches.</p>
+        </div>
+        <div class="shop-products">
+            <article class="shop-product">
+                <img src="/static/images/website-samples/dawn-mug.webp" alt="Cream-speckled stoneware mug" width="900" height="900" loading="lazy">
+                <div><h3>Dawn Mug</h3><p>Oat glaze · 320 ml</p></div>
+                <div class="shop-product-action"><strong>₱690</strong><button type="button" data-add-item="Dawn Mug" data-price="690" aria-label="Add Dawn Mug to bag" hidden>Add to bag</button></div>
+            </article>
+            <article class="shop-product">
+                <img src="/static/images/website-samples/moss-bowl.webp" alt="Shallow moss-green serving bowl" width="900" height="900" loading="lazy">
+                <div><h3>Moss Bowl</h3><p>Olive glaze · 24 cm</p></div>
+                <div class="shop-product-action"><strong>₱1,480</strong><button type="button" data-add-item="Moss Bowl" data-price="1480" aria-label="Add Moss Bowl to bag" hidden>Add to bag</button></div>
+            </article>
+            <article class="shop-product">
+                <img src="/static/images/website-samples/clay-vase.webp" alt="Rounded terracotta vase" width="900" height="900" loading="lazy">
+                <div><h3>Clay Bud Vase</h3><p>Terracotta · 12 cm</p></div>
+                <div class="shop-product-action"><strong>₱890</strong><button type="button" data-add-item="Clay Bud Vase" data-price="890" aria-label="Add Clay Bud Vase to bag" hidden>Add to bag</button></div>
+            </article>
+        </div>
+        <p class="sample-sr-only" role="status" data-shop-status></p>
+    </section>
+    <section id="studio" class="shop-studio">
+        <div class="shell sample-section">
+            <h2>From the studio</h2>
+            <p>Natural clay and layered glazes make every piece a little different. The collection is designed to be used every day.</p>
+        </div>
+    </section>
+</main>
+<dialog class="shop-bag" data-bag-dialog aria-labelledby="bag-title">
+    <div class="shop-bag-header">
+        <h2 id="bag-title">Your bag</h2>
+        <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <p data-bag-empty>Your bag is empty.</p>
+    <ul data-bag-items></ul>
+    <div class="shop-bag-total"><span>Subtotal</span> <strong data-bag-total>₱0</strong></div>
+    <p>Demo shopping bag. Purchases are unavailable.</p>
+</dialog>
+
+    <footer class="sample-footer shell">
+        <strong>Still &amp; Kiln</strong>
+        <a href="/#website-development">More website examples <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6148b0dc11b1479e9687de2c13916303"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A strength studio site with a filterable class schedule. Portfolio concept by Seth Saluta.">
+    <title>Form District — Website concept</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/site-examples/styles.css">
+    <script src="/static/src/js/website-samples.js" defer></script>
+</head>
+<body class="fitness-site">
+    <a class="skip-link" href="#sample-content">Skip to content</a>
+    <div class="sample-ribbon">
+        <a href="/#website-development"><span aria-hidden="true">←</span> Seth Saluta</a>
+        <span>Portfolio concept</span>
+    </div>
+
+<header class="sample-nav shell">
+    <a class="fitness-logo" href="#sample-content"><span aria-hidden="true">//</span> FORM DISTRICT</a>
+    <nav aria-label="Form District">
+        <a href="#training">Training</a>
+        <a class="sample-button" href="#classes">See classes <span aria-hidden="true">↗</span></a>
+    </nav>
+</header>
+<main id="sample-content">
+    <section class="fitness-hero">
+        <div class="shell fitness-hero-layout">
+            <div class="fitness-hero-content">
+                <p class="sample-kicker">Strength &amp; conditioning studio</p>
+                <h1>GET<br><em>STRONGER.</em></h1>
+                <p>Coach-led strength and conditioning in small groups, with room to train at your own pace.</p>
+                <a class="sample-button" href="#classes">Find your class <span aria-hidden="true">↘</span></a>
+            </div>
+            <img src="/static/images/website-samples/form-training.webp" alt="Athlete pulling a weighted sled in a blue-lit gym" width="1448" height="1086" fetchpriority="high">
+        </div>
+    </section>
+    <section class="shell sample-section fitness-schedule" id="classes" aria-labelledby="fitness-schedule-title" data-class-schedule>
+        <div class="fitness-schedule-header">
+            <div><p class="sample-kicker">Weekly timetable</p><h2 id="fitness-schedule-title">Find your session.</h2></div>
+            <div class="fitness-filters" role="group" aria-label="Filter classes by day" data-class-filters hidden>
+                <button type="button" data-day="all" aria-pressed="true">All</button>
+                <button type="button" data-day="mon" aria-pressed="false">Mon</button>
+                <button type="button" data-day="wed" aria-pressed="false">Wed</button>
+                <button type="button" data-day="sat" aria-pressed="false">Sat</button>
+            </div>
+        </div>
+        <ul class="fitness-classes">
+            <li data-session-day="mon"><span>Mon · 6:30 AM</span><strong>Strength Lab</strong><span>45 min · All levels</span></li>
+            <li data-session-day="mon"><span>Mon · 6:00 PM</span><strong>Conditioning</strong><span>45 min · All levels</span></li>
+            <li data-session-day="wed"><span>Wed · 7:00 AM</span><strong>Strength Lab</strong><span>45 min · All levels</span></li>
+            <li data-session-day="wed"><span>Wed · 6:30 PM</span><strong>Barbell Basics</strong><span>60 min · Beginner</span></li>
+            <li data-session-day="sat"><span>Sat · 9:00 AM</span><strong>Team Session</strong><span>60 min · All levels</span></li>
+        </ul>
+        <p class="sample-sr-only" role="status" data-class-status></p>
+    </section>
+    <section id="training" class="fitness-training">
+        <div class="shell sample-section">
+            <h2>Train with a coach.</h2>
+            <p>Start with Barbell Basics to learn the fundamental lifts. Strength Lab builds on them week by week, while Conditioning focuses on stamina and movement.</p>
+            <a class="sample-button" href="#classes">View the timetable <span aria-hidden="true">↑</span></a>
+        </div>
+    </section>
+</main>
+
+    <footer class="sample-footer shell">
+        <strong>Form District</strong>
+        <a href="/#website-development">More website examples <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6148b0dc11b1479e9687de2c13916303"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+
+
+</body>
+</html>
