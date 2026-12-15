@@ -17,7 +17,7 @@
     <title>Seth Saluta — AI Engineer & Data Scientist</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/static/dist/css/styles.css?v=e24904d20220">
+    <link rel="stylesheet" href="/static/dist/css/styles.css?v=709f9df6c21b">
     <script src="/static/src/js/signal-field.js" defer></script>
     <script src="/static/src/js/main.js?v=2" defer></script>
 </head>
@@ -47,21 +47,13 @@
 
     <main id="main-content" class="page-wrap" data-square-field="dense" tabindex="-1">
 
-<section class="hero" aria-labelledby="hero-name">
-    <p class="eyebrow hero-eyebrow">AI engineer &amp; data scientist</p>
-    <div class="hero-stage">
-        <div class="hero-type" data-hero-animation>
-            <h1 class="hero-name" id="hero-name"><span>Seth</span> <span class="hero-surname">Saluta</span></h1>
-        </div>
-        <figure class="hero-portrait">
-            <img class="portrait-photo" src="/static/images/seth-saluta-portrait.jpg" alt="Seth Jared Saluta wearing a barong and his University of the Philippines sablay" width="1120" height="1400" fetchpriority="high" data-hero-animation>
-            <img class="portrait-robot" src="/static/images/seth-saluta-square-claude.webp" alt="" width="960" height="1200" decoding="async" data-hero-animation>
-        </figure>
-        <div class="hero-type hero-outline" aria-hidden="true" data-hero-animation>
-            <span class="hero-name"><span>Seth</span> <span class="hero-surname">Saluta</span></span>
-        </div>
-    </div>
+<section class="hero">
     <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">AI engineer &amp; data scientist</p>
+        <h1 data-hero-animation>
+            <span class="hero-name-text" data-hero-animation>Seth <span class="hero-surname">Saluta</span></span>
+            <span class="hero-name-glitch" data-hero-animation aria-hidden="true">Seth <span class="hero-surname">Saluta</span></span>
+        </h1>
         <p class="hero-introduction">I build production AI systems that turn complex data into actionable intelligence.</p>
         <p class="hero-description">
             I connect AI to your data and tools so your team can get answers with sources, automate reports, and spend less time on repetitive work.
@@ -72,6 +64,30 @@
             <a href="/static/documents/seth-jared-saluta-resume-2026.pdf" class="text-link" download>Download résumé</a>
         </div>
         <div class="hero-location">Pasig City, Philippines <span class="small-rule" aria-hidden="true"></span> <span data-manila-clock>UTC+8</span></div>
+    </div>
+    <div class="hero-portrait">
+        <div class="portrait-depth" aria-hidden="true">
+            <span class="portrait-square portrait-square-top" data-hero-animation></span>
+            <span class="portrait-square portrait-square-right portrait-square-accent" data-hero-animation></span>
+            <span class="portrait-square portrait-square-left" data-hero-animation></span>
+            <span class="portrait-square portrait-square-bottom portrait-square-accent" data-hero-animation></span>
+        </div>
+        <div class="portrait-mount" data-hero-animation>
+            <figure class="portrait-frame">
+                <img src="/static/images/seth-saluta-portrait.jpg" alt="Seth Jared Saluta wearing a barong and his University of the Philippines sablay" width="1120" height="1400" fetchpriority="high">
+                <div class="portrait-robot-layer" data-hero-animation aria-hidden="true">
+                    <img class="portrait-robot" src="/static/images/seth-saluta-square-claude.webp" alt="" width="960" height="1200" decoding="async">
+                    <span class="portrait-grain" data-hero-animation></span>
+                </div>
+            </figure>
+            <div class="portrait-edges" aria-hidden="true">
+                <span class="portrait-marker portrait-marker-corner"></span>
+                <span class="portrait-marker portrait-marker-top"></span>
+                <span class="portrait-marker portrait-marker-right"></span>
+                <span class="portrait-marker portrait-marker-left"></span>
+                <span class="portrait-marker portrait-marker-bottom"></span>
+            </div>
+        </div>
     </div>
 </section>
 
