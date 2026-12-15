@@ -7,9 +7,9 @@
     <meta name="description" content="Shop a styled table, search the ceramics collection and try the sliding shopping bag. Portfolio concept by Seth Saluta.">
     <title>Still &amp; Kiln — Website concept</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/static/site-examples/styles.css?v=2">
-    <link rel="stylesheet" href="/static/site-examples/kiln.css">
-    <script src="/static/site-examples/kiln.js" defer></script>
+    <link rel="stylesheet" href="/static/site-examples/styles.css?v=3">
+    <link rel="stylesheet" href="/static/site-examples/kiln.css?v=3">
+    <script src="/static/site-examples/kiln.js?v=3" defer></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#sample-content">Skip to content</a>
@@ -31,8 +31,11 @@
 </header>
 <main id="sample-content">
     <section class="edit">
-        <div class="scene">
-            <img src="/static/images/website-samples/still-kiln-collection.webp" width="1672" height="941" alt="Handmade mug, moss-green bowl and clay vase on linen" fetchpriority="high">
+
+        <div class="scene photo-crop">
+            <img class="photo-cover" src="/static/images/website-samples/still-kiln-collection.webp" width="1672" height="941" alt="Handmade mug, moss-green bowl and clay vase on linen" fetchpriority="high">
+            <span class="scene-type" aria-hidden="true">Stoneware</span>
+            <img class="photo-cover scene-foreground" src="/static/images/website-samples/still-kiln-collection.webp" width="1672" height="941" alt="">
             <div class="pins" hidden>
 
                 <button class="pin" data-view="Dawn Mug" aria-label="View Dawn Mug" aria-haspopup="dialog"><span>+</span></button>

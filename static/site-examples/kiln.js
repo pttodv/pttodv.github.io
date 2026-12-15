@@ -51,6 +51,8 @@
   const launch = document.querySelector("[data-open-bag]");
   const quickAdd = quick.querySelector(".solid");
   const price = name => Number(products.get(name).dataset.price);
+  let bagOpener;
+  let quickOpener;
 
   function update(name, qty) {
     if (qty > 0) contents.set(name, qty);
@@ -85,22 +87,39 @@
     bag.querySelector("[data-bag-empty]").hidden = units > 0;
   }
 
-  function add(name) {
-    update(name, (contents.get(name) || 0) + 1);
-    if (quick.open) quick.close();
+  function openBag(opener) {
+    bagOpener = opener;
     bag.showModal();
   }
+  function add(name, opener) {
+    update(name, (contents.get(name) || 0) + 1);
+    if (quick.open) {
+      quick.dataset.switching = "";
+      bag.dataset.switching = "";
+      quick.close();
+    }
+    openBag(opener);
+  }
+  bag.addEventListener("close", () => {
+    if (bag.open) return;
+    delete bag.dataset.switching;
+    bagOpener?.focus({preventScroll: true});
+  });
+  quick.addEventListener("close", () => {
+    if (!quick.open && !bag.open) quickOpener?.focus({preventScroll: true});
+  });
   launch.hidden = false;
-  launch.addEventListener("click", () => bag.showModal());
+  launch.addEventListener("click", () => openBag(launch));
   document.querySelectorAll("[data-add-item]").forEach(button => {
     button.hidden = false;
-    button.addEventListener("click", () => add(button.dataset.addItem));
+    button.addEventListener("click", () => add(button.dataset.addItem, button));
   });
   document.querySelector(".pins").hidden = false;
   document.querySelectorAll("[data-view]").forEach(button => {
     button.hidden = false;
     button.addEventListener("click", () => {
       const name = button.dataset.view;
+      delete quick.dataset.switching;
       const product = products.get(name);
       const image = product.querySelector("img");
       quick.querySelector("img").src = image.src;
@@ -109,7 +128,8 @@
       quick.querySelector(".finish").textContent = product.querySelector("p").textContent;
       quick.querySelector(".description").textContent = product.dataset.description;
       quickAdd.textContent = "Add to bag · " + currency.format(price(name));
-      quickAdd.onclick = () => add(name);
+      quickOpener = button;
+      quickAdd.onclick = () => add(name, button);
       quick.showModal();
       quick.scrollTop = 0;
     });

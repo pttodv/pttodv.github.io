@@ -1,5 +1,6 @@
 :root { --paper: #fcf8f0; --ink: #392f22; --clay: #92482f; --line: #d9cbbb; --serif: Georgia, "Times New Roman", serif; }
 body { background: var(--paper); color: var(--ink); }
+html { scrollbar-gutter: stable; }
 html:has(dialog[open]) { overflow: hidden; }
 .notice { background: #5a583b; color: white; text-align: center; font-size: .78rem; letter-spacing: .06em; padding: 8px; }
 header, nav, .tools, .tools button, .collection-head, .filters, .filters div, .info, .quantity, footer { display: flex; align-items: center; }
@@ -15,8 +16,36 @@ a:hover, button:hover, i { color: var(--clay); }
 h1, h2, h3, .wordmark { font: 400 1rem/1 var(--serif); letter-spacing: -.055em; }
 .wordmark { font-size: clamp(2rem,3.45vw,4.2rem); }
 .edit, #studio { display: grid; grid-template-columns: 60% 40%; align-items: center; background: #f3ebdc; }
-.scene { aspect-ratio: 1.44; position: relative; }
-.scene img { height: 100%; object-fit: cover; }
+.scene { --photo-ratio: 1.776833; aspect-ratio: 1.44; position: relative; }
+.scene-type {
+    position: absolute;
+    inset: 19% 0 auto;
+    color: #463c29;
+    text-align: center;
+    font: italic 400 20cqw/.95 var(--serif);
+    letter-spacing: -.08em;
+    pointer-events: none;
+}
+.scene-foreground {
+    clip-path: polygon(
+        17.52% 48.46%, 18.12% 46.55%, 19.80% 44.74%, 21.65% 43.46%, 24.52% 42.19%,
+        27.93% 41.23%, 32.54% 40.38%, 37.80% 39.96%, 42.88% 39.74%, 47.97% 39.96%,
+        51.73% 40.60%, 55.08% 41.45%, 58.13% 42.61%, 59.81% 44.00%, 60.83% 45.48%,
+        61.48% 46.87%, 65.79% 47.08%, 68.06% 46.97%, 69.50% 41.02%, 70.81% 37.73%,
+        72.19% 34.96%, 73.09% 32.62%, 73.33% 30.39%, 73.21% 29.44%, 73.56% 28.69%,
+        75.00% 27.95%, 76.67% 27.84%, 78.29% 27.95%, 79.90% 28.48%, 80.68% 29.22%,
+        80.56% 30.29%, 80.44% 31.77%, 80.86% 34.11%, 81.88% 36.77%, 83.43% 40.17%,
+        84.45% 44.10%, 85.41% 48.25%, 86.12% 52.18%, 86.48% 56.22%, 86.30% 59.62%,
+        85.89% 63.02%, 85.05% 66.21%, 84.09% 69.18%, 82.89% 70.99%, 80.62% 72.05%,
+        79.19% 74.81%, 77.03% 77.36%, 74.16% 78.21%, 72.37% 79.81%, 70.99% 82.36%,
+        69.02% 83.63%, 65.91% 84.06%, 62.50% 83.63%, 59.57% 82.89%, 57.00% 81.51%,
+        54.84% 79.60%, 53.41% 77.79%, 52.87% 75.13%, 52.51% 70.35%, 52.33% 68.23%,
+        50.54% 69.50%, 47.55% 70.46%, 43.96% 71.20%, 40.91% 71.63%, 37.08% 71.63%,
+        33.07% 70.88%, 29.78% 70.14%, 26.26% 69.08%, 23.44% 66.84%, 21.47% 64.29%,
+        19.80% 60.68%, 18.72% 57.07%, 18.00% 53.03%
+    );
+    pointer-events: none;
+}
 .pin { position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff5; outline-offset: 2px; }
 .pin span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--paper); box-shadow: 0 2px 10px #25140830; font-size: 1.25rem; transition: .25s; }
 .pin:hover span, .pin:focus-visible span { transform: scale(1.24); background: var(--ink); color: white; }
@@ -64,13 +93,11 @@ article p, .finish { margin-top: 8px; font-size: .92rem; color: #74604b; }
 footer { padding: 4vw; flex-wrap: wrap; }
 dialog { background: var(--paper); color: inherit; border: none; padding: 0; max-height: 94dvh; }
 dialog::backdrop { background: #271c13aa; }
-dialog[open] { animation: appear .26s ease-out; }
-@keyframes appear { from { opacity: 0; transform: translateY(12px); } }
 #quick { width: min(92vw, 880px); }
-#quick form { position: absolute; top: 12px; right: 12px; }
+#quick form { position: absolute; top: 12px; right: 12px; z-index: 1; }
 form button:not(.solid) { background: var(--paper); width: 44px; height: 44px; border-radius: 50%; font-size: 1.7rem; }
 .quick-content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-.quick-content img { height: 100%; object-fit: cover; }
+.quick-content img { height: 100%; aspect-ratio: 1; object-fit: cover; align-self: stretch; }
 .quick-content div { padding: 64px 3vw 40px; }
 dialog h2 { font-size: clamp(2.3rem, 3vw, 3.3rem); }
 .description { margin-top: 24px; }
@@ -78,8 +105,28 @@ dialog h2 { font-size: clamp(2.3rem, 3vw, 3.3rem); }
 .solid:hover { background: var(--ink); color: white; }
 .solid:focus-visible { outline-color: var(--ink); }
 #bag { width: min(100%,480px); max-width: 100%; height: 100dvh; max-height: 100dvh; padding: clamp(18px,4vw,34px); margin: 0 0 0 auto; }
-#bag[open] { animation: slide-in .32s cubic-bezier(.17,.75,.2,1); }
-@keyframes slide-in { from { transform: translateX(100%); } }
+@supports (transition-behavior: allow-discrete) {
+    dialog {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .18s ease, transform .22s ease, display .22s allow-discrete, overlay .22s allow-discrete;
+    }
+    dialog[open] { opacity: 1; transform: none; }
+    dialog::backdrop {
+        opacity: 0;
+        transition: opacity .22s ease, display .22s allow-discrete, overlay .22s allow-discrete;
+    }
+    dialog[open]::backdrop { opacity: 1; }
+    #bag { opacity: 1; transform: translateX(100%); }
+    #bag[open] { transform: none; }
+    #quick[data-switching], #quick[data-switching]::backdrop { transition: none; }
+    @starting-style {
+        #quick[open] { opacity: 0; transform: translateY(8px); }
+        #bag[open] { transform: translateX(100%); }
+        dialog[open]::backdrop { opacity: 0; }
+        #bag[open][data-switching]::backdrop { opacity: 1; }
+    }
+}
 #bag p { margin-top: 20px; font-size: .95rem; }
 ul { margin-block: 28px; }
 li { display: grid; grid-template-columns: 23% 1fr; align-items: center; gap: 14px; border-top: 1px solid var(--line); padding-block: 18px; }

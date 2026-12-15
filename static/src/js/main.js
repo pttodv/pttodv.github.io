@@ -4,27 +4,29 @@
 
   const toggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#nav-links");
-  const closeMenu = (returnFocus = false) => {
-    if (!toggle || !navigation) return;
-    toggle.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
-    toggle.querySelector("[data-menu-label]").textContent = "Menu";
-    if (returnFocus) toggle.focus();
-  };
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    navigation.classList.toggle("is-open", open);
-    toggle.querySelector("[data-menu-label]").textContent = open ? "Close" : "Menu";
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") closeMenu(true);
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".site-header")) closeMenu();
-    if (event.target.closest(".nav-links a")) closeMenu();
-  });
-  window.matchMedia("(min-width: 651px)").addEventListener("change", () => closeMenu());
+  if (toggle && navigation) {
+    const mobile = window.matchMedia("(max-width: 650px)");
+    const label = toggle.querySelector("[data-menu-label]");
+    const expanded = () => toggle.getAttribute("aria-expanded") === "true";
+    const setMenu = (open, returnFocus = false) => {
+      if (returnFocus) toggle.focus({preventScroll: true});
+      toggle.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Close" : "Menu";
+      navigation.classList.toggle("is-open", open);
+      navigation.inert = mobile.matches && !open;
+    };
+    setMenu(false);
+    toggle.addEventListener("click", () => setMenu(!expanded()));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && expanded()) setMenu(false, true);
+    });
+    document.addEventListener("click", (event) => {
+      if (expanded() && (!event.target.closest(".site-header") || event.target.closest(".nav-links a"))) {
+        setMenu(false, navigation.contains(document.activeElement));
+      }
+    });
+    mobile.addEventListener("change", () => setMenu(false, mobile.matches && navigation.contains(document.activeElement)));
+  }
 
   const clocks = document.querySelectorAll("[data-manila-clock]");
   if (clocks.length) {

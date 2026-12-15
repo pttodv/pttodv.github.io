@@ -7,9 +7,9 @@
     <meta name="description" content="Explore a restored sports car through a full-screen gallery and interactive build notes. Portfolio concept by Seth Saluta.">
     <title>Apex Motor House — Website concept</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/static/site-examples/styles.css?v=2">
-    <link rel="stylesheet" href="/static/site-examples/apex.css">
-    <script src="/static/site-examples/apex.js" defer></script>
+    <link rel="stylesheet" href="/static/site-examples/styles.css?v=3">
+    <link rel="stylesheet" href="/static/site-examples/apex.css?v=3">
+    <script src="/static/site-examples/apex.js?v=3" defer></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#sample-content">Skip to content</a>
@@ -26,15 +26,19 @@
     <a class="exit" href="/#website-development">Portfolio ↗</a>
 </header>
 <main id="sample-content">
-    <section class="gallery" aria-label="Granite Touring gallery" aria-roledescription="carousel">
-        <div class="frames">
-            <img src="/static/images/website-samples/apex-road.webp" alt="Graphite rally coupe on a wet mountain road" data-caption="Alpine pass" fetchpriority="high">
-            <img src="/static/images/website-samples/apex-lamp.webp" alt="Warm headlamp and rain on the graphite paint" data-caption="Front detail" aria-hidden="true" fetchpriority="low">
-            <img src="/static/images/website-samples/apex-cabin.webp" alt="Leather steering wheel and analog gauges" data-caption="Cockpit" aria-hidden="true" fetchpriority="low">
+    <section class="gallery" data-slide="0" aria-label="Granite Touring gallery" aria-roledescription="carousel">
+
+        <div class="frames photo-crop">
+            <img class="photo-cover" src="/static/images/website-samples/apex-road.webp" alt="Graphite rally coupe on a wet mountain road" data-caption="Alpine pass" fetchpriority="high">
+            <img class="photo-cover" src="/static/images/website-samples/apex-lamp.webp" alt="Warm headlamp and rain on the graphite paint" data-caption="Front detail" aria-hidden="true" fetchpriority="low">
+            <img class="photo-cover" src="/static/images/website-samples/apex-cabin.webp" alt="Leather steering wheel and analog gauges" data-caption="Cockpit" aria-hidden="true" fetchpriority="low">
         </div>
         <div class="title">
             <p class="serial">AR–01 <span></span> Road series</p>
-            <h1>Granite<br>Touring</h1>
+            <h1>Granite<br><span data-outline="Touring">Touring</span></h1>
+        </div>
+        <div class="car-foreground photo-crop" aria-hidden="true">
+            <img class="photo-cover" src="/static/images/website-samples/apex-road.webp" alt="">
         </div>
         <div class="rail">
             <a href="#build"><span class="circle">↓</span> Explore the build</a>

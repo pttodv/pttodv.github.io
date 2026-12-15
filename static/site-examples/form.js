@@ -1,4 +1,39 @@
 (() => {
+  const toggleMenu = document.querySelector(".nav-toggle");
+  const nav = document.querySelector("#form-nav");
+  const mobile = matchMedia("(max-width: 760px)");
+  function setMenu(open) {
+    toggleMenu.setAttribute("aria-expanded", String(open));
+    nav.inert = mobile.matches && !open;
+  }
+  toggleMenu.hidden = false;
+  setMenu(false);
+  toggleMenu.addEventListener("click", () => setMenu(nav.inert));
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!mobile.matches || !link) return;
+    const section = document.querySelector(link.hash);
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
+    setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggleMenu.getAttribute("aria-expanded") === "true") {
+      toggleMenu.focus({preventScroll: true});
+      setMenu(false);
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest("header") && toggleMenu.getAttribute("aria-expanded") === "true") {
+      if (nav.contains(document.activeElement)) toggleMenu.focus({preventScroll: true});
+      setMenu(false);
+    }
+  });
+  mobile.addEventListener("change", () => {
+    if (mobile.matches && nav.contains(document.activeElement)) toggleMenu.focus({preventScroll: true});
+    setMenu(false);
+  });
+
   const tape = document.querySelector(".tape");
   const toggle = tape.querySelector("button");
   toggle.hidden = false;

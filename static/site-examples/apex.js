@@ -6,6 +6,7 @@
   function step(direction) {
     images[current].setAttribute("aria-hidden", "true");
     current = (current + direction + images.length) % images.length;
+    gallery.dataset.slide = current;
     images[current].removeAttribute("aria-hidden");
     controls.querySelector("#caption").textContent = images[current].dataset.caption;
     controls.querySelector("b").textContent = String(current + 1).padStart(2, "0");
@@ -21,10 +22,20 @@
     }
   });
   let start;
-  gallery.addEventListener("pointerdown", e => { if (e.isPrimary) start = e.clientX; });
+  gallery.addEventListener("pointerdown", event => {
+    if (event.isPrimary && event.button === 0 && !event.target.closest("a, button")) {
+      start = {x: event.clientX, y: event.clientY};
+      gallery.setPointerCapture(event.pointerId);
+    }
+  });
   gallery.addEventListener("pointercancel", () => { start = undefined; });
-  gallery.addEventListener("pointerup", e => {
-    if (e.isPrimary && Math.abs(start - e.clientX) > 50) step(e.clientX < start ? 1 : -1);
+  gallery.addEventListener("pointerup", event => {
+    if (event.isPrimary && start) {
+      const deltaX = event.clientX - start.x;
+      if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(event.clientY - start.y)) {
+        step(deltaX < 0 ? 1 : -1);
+      }
+    }
     start = undefined;
   });
 })();
