@@ -17,7 +17,7 @@
     <title>Seth Saluta — AI Engineer & Data Scientist</title>
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/static/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/static/dist/css/styles.css?v=1e10eda0735c">
+    <link rel="stylesheet" href="/static/dist/css/styles.css?v=268efa7c01f5">
     <script src="/static/src/js/signal-field.js" defer></script>
     <script src="/static/src/js/main.js?v=2" defer></script>
 </head>
@@ -130,7 +130,11 @@
         <article class="website-sample-card">
             <a class="website-preview-link" href="/static/images/website-samples/apex-motor-house-preview.webp?v=3" data-website-preview aria-label="Preview Apex Motor House"
                 data-title="Apex Motor House" data-demo-url="/website-samples/apex-motor-house/">
-                <img src="/static/images/website-samples/apex-motor-house-preview.webp?v=3" alt="Apex Motor House website screenshot" width="1200" height="750" loading="lazy" decoding="async">
+                <picture>
+                    <source media="(max-width: 650px)" srcset="/static/images/website-samples/apex-motor-house-phone.webp" width="390" height="844">
+                    <source media="(max-width: 1024px), (max-aspect-ratio: 6/5)" srcset="/static/images/website-samples/apex-motor-house-tablet.webp" width="820" height="1024">
+                    <img src="/static/images/website-samples/apex-motor-house-preview.webp?v=3" alt="Apex Motor House website screenshot" width="1200" height="750" loading="lazy" decoding="async">
+                </picture>
                 <span class="website-preview-label">Preview <span aria-hidden="true">↗</span></span>
             </a>
             <div class="website-card-copy">
@@ -144,7 +148,11 @@
         <article class="website-sample-card">
             <a class="website-preview-link" href="/static/images/website-samples/form-district-preview.webp?v=3" data-website-preview aria-label="Preview Form District"
                 data-title="Form District" data-demo-url="/website-samples/form-district/">
-                <img src="/static/images/website-samples/form-district-preview.webp?v=3" alt="Form District website screenshot" width="1200" height="750" loading="lazy" decoding="async">
+                <picture>
+                    <source media="(max-width: 760px)" srcset="/static/images/website-samples/form-district-phone.webp" width="390" height="844">
+                    <source media="(max-width: 1024px)" srcset="/static/images/website-samples/form-district-tablet.webp" width="820" height="1024">
+                    <img src="/static/images/website-samples/form-district-preview.webp?v=3" alt="Form District website screenshot" width="1200" height="750" loading="lazy" decoding="async">
+                </picture>
                 <span class="website-preview-label">Preview <span aria-hidden="true">↗</span></span>
             </a>
             <div class="website-card-copy">
@@ -158,7 +166,11 @@
         <article class="website-sample-card">
             <a class="website-preview-link" href="/static/images/website-samples/still-and-kiln-preview.webp?v=3" data-website-preview aria-label="Preview Still &amp; Kiln"
                 data-title="Still &amp; Kiln" data-demo-url="/website-samples/still-and-kiln/">
-                <img src="/static/images/website-samples/still-and-kiln-preview.webp?v=3" alt="Still &amp; Kiln website screenshot" width="1200" height="750" loading="lazy" decoding="async">
+                <picture>
+                    <source media="(max-width: 740px)" srcset="/static/images/website-samples/still-and-kiln-phone.webp" width="390" height="844">
+                    <source media="(max-width: 1024px)" srcset="/static/images/website-samples/still-and-kiln-tablet.webp" width="820" height="1024">
+                    <img src="/static/images/website-samples/still-and-kiln-preview.webp?v=3" alt="Still &amp; Kiln website screenshot" width="1200" height="750" loading="lazy" decoding="async">
+                </picture>
                 <span class="website-preview-label">Preview <span aria-hidden="true">↗</span></span>
             </a>
             <div class="website-card-copy">
@@ -175,11 +187,11 @@
             <h3 id="website-preview-title" data-website-preview-title></h3>
             <form method="dialog"><button type="submit" autofocus>Close preview <span aria-hidden="true">×</span></button></form>
         </div>
-        <img alt="" width="1200" height="750" data-website-preview-image>
+        <div data-website-preview-image></div>
         <a class="button button-primary" data-website-preview-demo>Explore demo <span aria-hidden="true">↗</span></a>
     </dialog>
 </section>
-<script src="/static/src/js/website-preview.js?v=3" defer></script>
+<script src="/static/src/js/website-preview.js?v=4" defer></script>
 
 
 

@@ -5,7 +5,7 @@
   if (!dialog || typeof dialog.showModal !== "function") return;
 
   const title = dialog.querySelector("[data-website-preview-title]");
-  const image = dialog.querySelector("[data-website-preview-image]");
+  const imageSlot = dialog.querySelector("[data-website-preview-image]");
   const demo = dialog.querySelector("[data-website-preview-demo]");
   let opener;
   dialog.addEventListener("close", () => {
@@ -17,8 +17,9 @@
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       title.textContent = preview.dataset.title;
-      image.src = preview.href;
-      image.alt = preview.querySelector("img").alt;
+      const picture = preview.querySelector("picture").cloneNode(true);
+      picture.querySelector("img").loading = "eager";
+      imageSlot.replaceChildren(picture);
       demo.href = preview.dataset.demoUrl;
       opener = preview;
       dialog.showModal();
